@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 SRC = Path(args[0]).resolve() if args else HERE / "preview.html"
 DARK, FR = "--dark" in sys.argv, "--fr" in sys.argv
+SERIES = "--series" in sys.argv
 OUT = HERE / "shots"
 OUT.mkdir(exist_ok=True)
 errors, saved = [], []
@@ -71,6 +72,8 @@ with sync_playwright() as p:
             return True
         return False
 
+    if SERIES:
+        tap("[data-mode=tv]", 700)
     shot("01-discover")
     tap("#who button >> nth=1", 200)
     tap("[data-mood] >> nth=0", 200)
@@ -91,6 +94,10 @@ with sync_playwright() as p:
         shot("07-seen")
     tap("#nav-search", 1300)
     shot("08-search")
+    if SERIES:
+        pg.fill("#q", "lu")
+        pg.wait_for_timeout(1000)
+        shot("08b-search-mixed")
     tap("#nav-theatres", 1800)
     shot("09-theatres")
     tap("#nav-discover", 400)
@@ -98,7 +105,7 @@ with sync_playwright() as p:
         shot("10-settings")
     b.close()
 
-print(f"shoot: {len(saved)} screenshots in {OUT.relative_to(HERE.parent.parent)}/ ({'dark' if DARK else 'light'}{', French' if FR else ''})")
+print(f"shoot: {len(saved)} screenshots{' (series mode)' if SERIES else ''} in {OUT.relative_to(HERE.parent.parent)}/ ({'dark' if DARK else 'light'}{', French' if FR else ''})")
 if errors:
     print("shoot: JavaScript errors:")
     for e in errors:

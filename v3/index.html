@@ -112,6 +112,15 @@ img{max-width:100%}
 .seg button:first-child{border-left:0}
 .seg button .ms{font-size:18px}
 .seg button[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
+.mode-switch{margin:0 0 18px;max-width:320px}
+.mode-switch button{height:44px;font-size:14px;gap:8px}
+.mode-switch button .ms{font-size:20px}
+.tv-tag{display:inline-flex!important;align-items:center;width:max-content;height:18px;padding:0 6px;margin:2px 0;border-radius:4px;background:var(--secondary-container);color:var(--on-secondary-container)!important;font-size:10px!important;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase!important;line-height:1}
+.d-title .tv-tag{margin:0 0 6px}
+.item-txt .tv-tag{margin:3px 0 1px}
+.pick-status{margin:2px 0 0;font-size:12px;font-weight:600;color:var(--primary)}
+.pick-status.done{color:var(--on-surface-variant)}
+.rtxt .rlen{display:block;color:var(--on-surface-variant);font-size:12px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 .seg.tall button{height:56px;flex-direction:column;gap:2px;font-size:12px}
 .seg.tall button .ms{font-size:20px}
 
@@ -1233,6 +1242,10 @@ h1,h2,.set h3,.acc-btn h3,.topbar h1,.pick-info h2,.d-title h2,.empty h2,.lists-
   <!-- SETTINGS -->
   <main class="view" id="v-settings" aria-label="Settings" hidden>
     <section class="hero g">
+      <div class="seg mode-switch" role="group" aria-label="What do you want to watch?">
+        <button type="button" data-mode="movie" aria-pressed="true"><svg class="ms" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,106H86.68L209.53,73.57a6,6,0,0,0,4.26-7.38l-8.16-30a13.94,13.94,0,0,0-17-9.72L37.07,66.31A13.82,13.82,0,0,0,27.3,83.47l7.94,29.25A14.19,14.19,0,0,0,34,118v82a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V112A6,6,0,0,0,216,106ZM191.73,38.48a1.94,1.94,0,0,1,2.4,1.33l6.6,24.33L172,71.67,141.49,52.05ZM118.49,57.75,149,77.38,104,89.27,73.42,69.66ZM39.39,79.34a1.83,1.83,0,0,1,1.15-1.34L59.94,72.9l30.55,19.63L46.32,104.18ZM210,200a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V118H210Z"></path></svg><span>Films</span></button>
+        <button type="button" data-mode="tv" aria-pressed="false"><svg class="ms" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,66H153.69l35.45-35.46a6,6,0,0,0-8.48-8.48L128,74.69,75.34,22.06a6,6,0,1,0-8.48,8.48L102.31,66H40A14,14,0,0,0,26,80V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V80A14,14,0,0,0,216,66Zm2,134a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V80a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2Z"></path></svg><span>Series</span></button>
+      </div>
       <p class="eyebrow" id="tonight">Tonight</p>
       <h2>What are we <em>watching</em> tonight?</h2>
       <div class="hero-actions">
@@ -1243,7 +1256,7 @@ h1,h2,.set h3,.acc-btn h3,.topbar h1,.pick-info h2,.d-title h2,.empty h2,.lists-
 
     <section class="set g">
       <div class="set-head"><h3>Who's watching?</h3></div>
-      <p class="hint">Family mode leaves out horror and favours family and animated films.</p>
+      <p class="hint" id="who-hint">Family mode leaves out horror and favours family and animated films.</p>
       <div class="seg tall" id="who" role="group" aria-label="Who's watching"></div>
     </section>
 
@@ -1283,11 +1296,13 @@ h1,h2,.set h3,.acc-btn h3,.topbar h1,.pick-info h2,.d-title h2,.empty h2,.lists-
         <svg class="ms" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z"/></svg>
       </button>
       <div class="acc-panel" id="acc-panel" hidden>
-        <p class="sub-label">Release period</p>
+        <p class="sub-label" id="era-lab">Release period</p>
         <div class="chips" id="era-presets"></div>
-        <p class="sub-label">Image</p>
-        <div class="seg" id="image" role="group" aria-label="Image"></div>
-        <p class="sub-label">Length</p>
+        <div id="image-row"><p class="sub-label">Image</p>
+        <div class="seg" id="image" role="group" aria-label="Image"></div></div>
+        <div id="status-row" hidden><p class="sub-label">Series status</p>
+        <div class="seg" id="status" role="group" aria-label="Series status"></div></div>
+        <p class="sub-label" id="len-lab">Length</p>
         <div class="seg" id="len" role="group" aria-label="Length"></div>
         <p class="sub-label">Original language</p>
         <div class="seg" id="lang" role="group" aria-label="Original language"></div>
@@ -1485,7 +1500,20 @@ const FR={
 "Your streaming services":"Tes services de streaming","Find a service":"Chercher un service","Select your subscriptions.":"Sélectionne tes abonnements.",
 "In your subscriptions":"Dans tes abonnements","Service":"Service",
 /* update card */
-"Update ready":"Mise à jour prête","Refresh to get the latest Clap.":"Actualise pour en profiter.","Refresh":"Actualiser","Later":"Plus tard"
+"Update ready":"Mise à jour prête","Refresh to get the latest Clap.":"Actualise pour en profiter.","Refresh":"Actualiser","Later":"Plus tard",
+/* series */
+"Films":"Films","Series":"Séries","Finding series…":"Recherche de séries…","What do you want to watch?":"Que veux-tu regarder ?","On TV":"À la télé","On TV now":"À la télé cette semaine",
+"Episode length":"Durée des épisodes","First aired":"Première diffusion","Series status":"Statut de la série","Any status":"Tous statuts",
+"Finished":"Terminée","Ongoing":"En cours","Created by":"Créée par","Creator unknown":"Créateur inconnu",
+"Read more about this series":"En savoir plus sur cette série","Loading series details":"Chargement de la série",
+"Searching the TMDB series catalog":"Recherche dans le catalogue de séries TMDB","No series":"Aucune série",
+"That's every series that fits":"C'est toute la sélection de séries","Trending series this week":"Séries tendances de la semaine",
+"New episodes this week":"Nouveaux épisodes cette semaine","Loading series on air":"Chargement des séries diffusées",
+"Series with a new episode in the next 7 days. Data from TMDB.":"Séries avec un nouvel épisode dans les 7 prochains jours. Données TMDB.",
+"Show more series":"Plus de séries","No series on air right now.":"Aucune série diffusée en ce moment.","Nothing found":"Aucun résultat",
+"Family mode leaves out crime and favours family, kids and animated series.":"Le mode En famille écarte les séries criminelles et privilégie les séries familiales, jeunesse et d'animation.",
+"No preference: from hit shows to rare finds.":"Pas de préférence : des séries phénomènes aux raretés.",
+"Finished: you can watch it to the end":"Terminée : tu peux la voir jusqu'au bout","Still running: new seasons to come":"En cours : de nouvelles saisons à venir"
 };
 const frT=s=>FR[s]!=null?FR[s]:s;
 const frLow=s=>{const k=Object.keys(FR).find(x=>x.toLowerCase()===s.toLowerCase());return k?FR[k].toLowerCase():s};
@@ -1547,6 +1575,20 @@ const FRX=[
   [/^(\d+) services available in (.+)\. Tick the ones you subscribe to\.$/,"$1 services disponibles ($2). Coche ceux auxquels tu es abonné."],
   [/^No service called “(.*)” in (.+)\.$/,"Aucun service nommé « $1 » ($2)."],
   [/^Restore the (\d+) suggestions$/,"Rétablir les $1 suggestions"],
+  [/^([\d\s\u202f]+) series$/,(m,n)=>`${n} série${n.trim()==="1"?"":"s"}`],
+  [/^Up to ([\d\s\u202f]+) series$/,"Jusqu'à $1 séries"],
+  [/^Ranked from (.+) matching series$/,"Classées parmi $1 séries correspondantes"],
+  [/^Picks (\d+)–(\d+) from (.+) matching series$/,"Choix $1 à $2 parmi $3 séries correspondantes"],
+  [/^(\d+) seasons?$/,(m,n)=>`${n} saison${+n>1?"s":""}`],
+  [/^(\d+) episodes?$/,(m,n)=>`${n} épisode${+n>1?"s":""}`],
+  [/^(\d+) min episodes$/,"Épisodes de $1 min"],
+  [/^(.+) · (Finished|Ongoing)$/,(m,a,b)=>`${trFR(a)} · ${b==="Finished"?"Terminée":"En cours"}`],
+  [/^(\d+) seasons? · (\d+) episodes?$/,(m,a,b)=>`${a} saison${+a>1?"s":""} · ${b} épisode${+b>1?"s":""}`],
+  [/^(\d+) seasons? · (\d+) episodes? · (\d+) min$/,(m,a,b,c)=>`${a} saison${+a>1?"s":""} · ${b} épisode${+b>1?"s":""} · ${c} min`],
+  [/^(\d+) seasons? · (\d+) min( · (Finished|Ongoing))?$/,(m,a,c,x,st)=>`${a} saison${+a>1?"s":""} · ${c} min${st?" · "+(st==="Finished"?"Terminée":"En cours"):""}`],
+  [/^(\d+) seasons? · (Finished|Ongoing)$/,(m,a,st)=>`${a} saison${+a>1?"s":""} · ${st==="Finished"?"Terminée":"En cours"}`],
+  [/^(\d+) episodes? · (\d+) min$/,(m,b,c)=>`${b} épisode${+b>1?"s":""} · ${c} min`],
+  [/^First aired in (\d+), inside (\d+)–(.+)$/,(m,y,a,b)=>`Première diffusion en ${y}, dans la période ${a}–${b==="today"?"aujourd'hui":b}`],
   [/^Something went wrong after connecting: (.*)$/,"Un problème est survenu après la connexion : $1"],
   [/^Up to ([\d\s\u202f]+) (films?)$/,"Jusqu'à $1 $2"],
   [/^Out (.+)$/,"Sortie le $1"],
@@ -1576,7 +1618,11 @@ const API="https://api.themoviedb.org/3", IMG="https://image.tmdb.org/t/p/";
 const img=(size,path)=>window.__CLAP_IMG?window.__CLAP_IMG(size,path):IMG+size+path;
 /* TMDB movie genre ids */
 const GENRES=[[18,"Drama"],[35,"Comedy"],[53,"Thriller"],[878,"Sci-fi"],[27,"Horror"],[10749,"Romance"],[16,"Animation"],[28,"Action"],[80,"Crime"],[12,"Adventure"],[14,"Fantasy"],[9648,"Mystery"],[99,"Documentary"],[36,"History"],[10402,"Music"],[10752,"War"],[37,"Western"],[10751,"Family"]];
-const GNAME=Object.fromEntries(GENRES);
+/* TMDB TV genre ids (series). Shared ids (18, 35, 16, 80, 99, 9648, 10751, 37) mean the same thing */
+const TV_GENRES=[[18,"Drama"],[35,"Comedy"],[80,"Crime"],[9648,"Mystery"],[10765,"Sci-fi & Fantasy"],[10759,"Action & Adventure"],[16,"Animation"],[99,"Documentary"],[10768,"War & Politics"],[10751,"Family"],[10762,"Kids"],[37,"Western"],[10764,"Reality"]];
+/* film genre → the closest series genres (TV has no Thriller, Horror, Romance, Sci-fi, History… on its own) */
+const TV_GMAP={53:[80,9648],878:[10765],14:[10765],27:[9648,10765],10749:[18],28:[10759],12:[10759],10752:[10768],36:[10768],10402:[]};
+const GNAME=Object.fromEntries([...GENRES,...TV_GENRES.filter(([id])=>!GENRES.some(g=>g[0]===id))]);
 /* Mood → genres it pulls in, genres it pushes away */
 const MOODS=[
   {k:"feelgood",n:"Feel-good",i:"sentiment_very_satisfied",g:[35,10751,16,10402,10749],no:[27,53,10752]},
@@ -1599,6 +1645,15 @@ const FAME=[
   {n:"Deep cut",t:"Deep cut",d:"Rarely seen and well rated. For when you want something you've never heard of.",q:{"vote_count.gte":40,"vote_count.lte":250,"vote_average.gte":6.8,sort_by:"vote_average.desc"}}
 ];
 const IMAGE=[{k:"any",n:"Any"},{k:"color",n:"Color"},{k:"bw",n:"Black & white"}];
+/* Series: episode length instead of running time, and whether the series is finished */
+const LEN_TV=[{k:"any",n:"Any"},{k:"short",n:"Under 30 min"},{k:"mid",n:"Under 50 min"},{k:"long",n:"50 min+"}];
+const STATUS=[{k:"any",n:"Any"},{k:"ended",n:"Finished"},{k:"ongoing",n:"Ongoing"}];
+const FAME_TV=[
+  {n:"Popular",t:"Popular",d:"Big, well-known series. Safe bets most people enjoy.",q:{"vote_count.gte":800,"vote_average.gte":7,sort_by:"popularity.desc"}},
+  {n:"Classic",t:"Acclaimed classic",d:"The canon: highly rated series with a huge audience.",q:{"vote_count.gte":1000,"vote_average.gte":8,sort_by:"vote_average.desc"}},
+  {n:"Cinephile",t:"Connoisseur pick",d:"Loved by series fans, less likely to be on your friends' radar.",q:{"vote_count.gte":150,"vote_count.lte":1000,"vote_average.gte":7.6,sort_by:"vote_average.desc"}},
+  {n:"Deep cut",t:"Deep cut",d:"Rarely seen and well rated. For a series you've never heard of.",q:{"vote_count.gte":30,"vote_count.lte":200,"vote_average.gte":7.2,sort_by:"vote_average.desc"}}
+];
 const LEN=[{k:"any",n:"Any"},{k:"short",n:"Under 1h40"},{k:"mid",n:"Under 2h"},{k:"long",n:"2h20+"}];
 const LANGS=[{k:"any",n:"Any"},{k:"fr",n:"French"},{k:"en",n:"English"},{k:"world",n:"World"}];
 const ERA_PRESETS=[{n:"Any period",a:1920,b:2026},{n:"Before 1960",a:1920,b:1959},{n:"60s & 70s",a:1960,b:1979},{n:"80s & 90s",a:1980,b:1999},{n:"2000–2015",a:2000,b:2015},{n:"Last 10 years",a:2016,b:2026}];
@@ -1614,6 +1669,14 @@ if(UI_FR){
    ["Pépite","Pépite rare","Rarement vus et bien notés. Pour découvrir un film dont tu n'as jamais entendu parler."]].forEach(([n,t,d],i)=>Object.assign(FAME[i],{n,t,d}));
   const A={any:"Indifférent",color:"Couleur",bw:"Noir et blanc",short:"Moins de 1h40",mid:"Moins de 2h",long:"2h20 et plus",fr:"Français",en:"Anglais",world:"Monde"};
   [IMAGE,LEN,LANGS].forEach(T=>T.forEach(o=>{if(A[o.k])o.n=A[o.k]}));
+  const TG={10765:"Science-fiction & Fantastique",10759:"Action & Aventure",10768:"Guerre & Politique",10762:"Enfants",10764:"Téléréalité",9648:"Mystère",80:"Crime",18:"Drame",35:"Comédie",16:"Animation",99:"Documentaire",10751:"Familial",37:"Western"};
+  TV_GENRES.forEach(g=>{if(TG[g[0]])g[1]=TG[g[0]]});Object.keys(TG).forEach(k=>{GNAME[k]=TG[k]});
+  const LT={any:"Indifférent",short:"Moins de 30 min",mid:"Moins de 50 min",long:"50 min et plus"};LEN_TV.forEach(o=>o.n=LT[o.k]);
+  const ST={any:"Indifférent",ended:"Terminée",ongoing:"En cours"};STATUS.forEach(o=>o.n=ST[o.k]);
+  [["Populaire","Populaire","Grandes séries connues. Des valeurs sûres qui plaisent au plus grand nombre."],
+   ["Classique","Grand classique","Le canon : des séries très bien notées, vues par un large public."],
+   ["Connaisseur","Choix de connaisseur","Adorées des passionnés, moins connues de ton entourage."],
+   ["Pépite","Pépite rare","Rarement vues et bien notées. Pour découvrir une série dont tu n'as jamais entendu parler."]].forEach(([n,t,d],i)=>Object.assign(FAME_TV[i],{n,t,d}));
   const E=["Toutes périodes","Avant 1960","Années 60 et 70","Années 80 et 90","2000–2015","10 dernières années"];ERA_PRESETS.forEach((o,i)=>o.n=E[i]);
 }
 const REGIONS=["FR","BE","CH","CA","LU","GB","US","DE","ES","IT"];
@@ -1634,7 +1697,7 @@ const DEFAULT_PLATS=[/^netflix$/i,/^amazon prime video$/i,/^canal\+$/i];
 
 /* ================= State ================= */
 const KEY="cesoir.tmdb.v1";
-const DEFAULTS={mood:[],who:null,genres:[],fame:0,era:[1920,2026],image:"any",len:"any",lang:"any",plats:null,added:[],shown:null,shownV:0,only:false,hideSeen:true};
+const DEFAULTS={mood:[],who:null,genres:[],fame:0,era:[1920,2026],image:"any",len:"any",status:"any",lang:"any",plats:null,added:[],shown:null,shownV:0,only:false,hideSeen:true};
 const TOP_PLATS=10,MAX_MOODS=3,MAX_GENRES=5;
 /* Default streaming services, in this order (TMDB names vary slightly, so each has alternatives) */
 const DEFAULT_SERVICES=[[/^canal\+$/i],[/^netflix$/i],[/^amazon prime video$/i,/^prime video$/i],[/^disney ?(plus|\+)$/i],[/^apple tv ?(plus|\+)$/i,/^apple tv$/i],[/^youtube premium$/i],[/^arte$/i],[/^france ?[.]?tv$/i,/^france ?télévisions$/i],[/^m6 ?\+$/i,/^6play$/i],[/^mubi$/i]];
@@ -1649,16 +1712,31 @@ let thPlace=null, thRadius=5, seen={}, diaryRange="month", S, lists=[{id:"fav",n
 let PROVIDERS=[], PROV_BY_ID=new Map(), BW_KW=null;
 let resultsSingle=false, ranked=[], round=1, maxRound=1, pool=null, searchSeq=0;
 const FILMS=new Map();
-function fromPlain(p){return{mood:new Set(p.mood),who:p.who,genres:new Set(p.genres),fame:p.fame,era:p.era.slice(),image:p.image,len:p.len,lang:p.lang,plats:p.plats?new Set(p.plats):null,added:new Set(p.added||[]),shown:p.shown?new Set(p.shown):null,only:p.only,hideSeen:p.hideSeen!==false,shownV:p.shownV||0}}
-function plainOf(st){return{mood:[...st.mood],who:st.who,genres:[...st.genres],fame:st.fame,era:st.era.slice(),image:st.image,len:st.len,lang:st.lang,plats:st.plats?[...st.plats]:null,added:[...st.added],shown:st.shown?[...st.shown]:null,only:st.only,hideSeen:st.hideSeen,shownV:st.shownV||0}}
+/* ---- Films / Series ---- Series are stored with a negative id (-tmdbId) so they never collide with films in lists, Seen and the cache */
+let MODE="movie";
+const TV=()=>MODE==="tv";
+const isTv=f=>(typeof f==="number"?f:f.id)<0;
+const media=f=>isTv(f)?"tv":"movie";
+const tid=f=>Math.abs(typeof f==="number"?f:f.id);
+const curGenres=()=>TV()?TV_GENRES:GENRES;
+const curLen=()=>TV()?LEN_TV:LEN;
+const curFame=()=>TV()?FAME_TV:FAME;
+const tvMap=g=>TV_GMAP[g]?TV_GMAP[g]:[g];
+const forTv=(list,tv)=>tv?[...new Set(list.flatMap(tvMap))]:list;
+const moodG=(k,tv)=>forTv(MOOD[k].g,tv===undefined?TV():tv);
+const moodHit=(k,f)=>moodG(k,isTv(f)).some(g=>(f.g||[]).includes(g));
+const unit=(n,tv)=>(tv===undefined?TV():tv)?(n===1?"series":"series"):(n===1?"film":"films");
+const unitN=(n,tv)=>nf.format(n)+" "+unit(n,tv);
+function fromPlain(p){return{mood:new Set(p.mood),who:p.who,genres:new Set(p.genres),fame:p.fame,era:p.era.slice(),image:p.image,len:p.len,status:p.status||"any",lang:p.lang,plats:p.plats?new Set(p.plats):null,added:new Set(p.added||[]),shown:p.shown?new Set(p.shown):null,only:p.only,hideSeen:p.hideSeen!==false,shownV:p.shownV||0}}
+function plainOf(st){return{mood:[...st.mood],who:st.who,genres:[...st.genres],fame:st.fame,era:st.era.slice(),image:st.image,len:st.len,status:st.status||"any",lang:st.lang,plats:st.plats?[...st.plats]:null,added:[...st.added],shown:st.shown?[...st.shown]:null,only:st.only,hideSeen:st.hideSeen,shownV:st.shownV||0}}
 function toPlain(){return plainOf(S)}
 const cloneState=st=>fromPlain(plainOf(st));
 S=fromPlain(DEFAULTS);
-function clearFilters(st){st.mood=new Set();st.who=null;st.genres=new Set();st.fame=0;st.era=[1920,2026];st.image="any";st.len="any";st.lang="any";st.only=false;st.plats=new Set();return st}
-try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){if(d.cfg)CFG=Object.assign(CFG,d.cfg);if(d.s)S=clearFilters(fromPlain(Object.assign({},DEFAULTS,d.s)));if(Array.isArray(d.lists)&&d.lists.length)lists=d.lists.map(l=>Object.assign(l,{films:[...new Set(l.films||[])]}));if(d.meta)meta=d.meta;if(Array.isArray(d.favs))d.favs.forEach(f=>{meta[f.id]=f;if(!lists[0].films.includes(f.id))lists[0].films.push(f.id)});if(d.theme&&d.themeMode===2)theme=d.theme;if(d.seen&&typeof d.seen==="object")seen=d.seen;if(d.place)thPlace=d.place;if(d.radius)thRadius=d.radius}}catch(e){}
+function clearFilters(st){st.mood=new Set();st.who=null;st.genres=new Set();st.fame=0;st.era=[1920,2026];st.image="any";st.len="any";st.status="any";st.lang="any";st.only=false;st.plats=new Set();return st}
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){if(d.cfg)CFG=Object.assign(CFG,d.cfg);if(d.s)S=clearFilters(fromPlain(Object.assign({},DEFAULTS,d.s)));if(Array.isArray(d.lists)&&d.lists.length)lists=d.lists.map(l=>Object.assign(l,{films:[...new Set(l.films||[])]}));if(d.meta)meta=d.meta;if(Array.isArray(d.favs))d.favs.forEach(f=>{meta[f.id]=f;if(!lists[0].films.includes(f.id))lists[0].films.push(f.id)});if(d.theme&&d.themeMode===2)theme=d.theme;if(d.seen&&typeof d.seen==="object")seen=d.seen;if(d.place)thPlace=d.place;if(d.radius)thRadius=d.radius;if(d.mode==="tv")MODE="tv"}}catch(e){}
 if(!lists.some(l=>l.id==="fav"))lists.unshift({id:"fav",name:"Favorites",films:[]});
 {const keep=new Set([...lists.flatMap(l=>l.films),...Object.keys(seen).map(Number)]);Object.keys(meta).forEach(k=>{if(!keep.has(+k))delete meta[k]})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:CFG,s:toPlain(),lists,meta,theme,themeMode:2,seen,place:thPlace,radius:thRadius}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:CFG,s:toPlain(),lists,meta,theme,themeMode:2,seen,place:thPlace,radius:thRadius,mode:MODE}))}catch(e){}}
 
 /* ================= Helpers ================= */
 const $=s=>document.querySelector(s);
@@ -1726,9 +1804,10 @@ async function loadCatalogMeta(){
 }
 
 /* ================= Query building & scoring ================= */
-function moodGenres(){const g=new Set();S.mood.forEach(k=>MOOD[k].g.forEach(x=>g.add(x)));return g}
-function moodAvoid(){const g=new Set();S.mood.forEach(k=>(MOOD[k].no||[]).forEach(x=>g.add(x)));S.genres.forEach(x=>g.delete(x));S.mood.forEach(k=>MOOD[k].g.forEach(x=>g.delete(x)));return g}
+function moodGenres(){const g=new Set();S.mood.forEach(k=>moodG(k).forEach(x=>g.add(x)));return g}
+function moodAvoid(){const g=new Set();S.mood.forEach(k=>forTv(MOOD[k].no||[],TV()).forEach(x=>g.add(x)));S.genres.forEach(x=>g.delete(x));S.mood.forEach(k=>moodG(k).forEach(x=>g.delete(x)));return g}
 function buildParams(page){
+  if(TV())return buildParamsTv(page);
   const p={include_adult:false,include_video:false,language:CFG.lang,page,"with_runtime.gte":60};
   Object.assign(p,S.fame?FAME[S.fame-1].q:{"vote_count.gte":150,sort_by:"popularity.desc"});
   const wanted=S.genres.size?S.genres:moodGenres();
@@ -1747,15 +1826,40 @@ function buildParams(page){
   if(S.only&&S.plats&&S.plats.size){p.with_watch_providers=[...S.plats].join("|");p.watch_region=CFG.region;p.with_watch_monetization_types="flatrate|free|ads"}
   return p;
 }
+function buildParamsTv(page){
+  const p={include_adult:false,language:CFG.lang,page,include_null_first_air_dates:false};
+  Object.assign(p,S.fame?FAME_TV[S.fame-1].q:{"vote_count.gte":80,sort_by:"popularity.desc"});
+  const wanted=S.genres.size?S.genres:moodGenres();
+  if(wanted.size)p.with_genres=[...wanted].join("|");
+  /* news, talk shows and soaps are never what people mean by "a series"; reality only when asked */
+  const avoid=moodAvoid();[10763,10767,10766].forEach(g=>avoid.add(g));if(!S.genres.has(10764))avoid.add(10764);
+  if(S.who==="family"){avoid.add(80);if(!S.genres.has(10765))avoid.add(9648)}
+  if(S.who&&S.who!=="family"&&!S.genres.has(10762))avoid.add(10762);
+  wanted.forEach(g=>avoid.delete(g));
+  if(avoid.size)p.without_genres=[...avoid].join(",");
+  const[a,b]=S.era;
+  if(a>1920)p["first_air_date.gte"]=a+"-01-01";
+  if(b<2026)p["first_air_date.lte"]=b+"-12-31";
+  if(S.len==="short")p["with_runtime.lte"]=30;
+  if(S.len==="mid")p["with_runtime.lte"]=50;
+  if(S.len==="long")p["with_runtime.gte"]=50;
+  if(S.status==="ended")p.with_status="3|4";
+  if(S.status==="ongoing")p.with_status="0|2";
+  if(S.lang==="fr"||S.lang==="en")p.with_original_language=S.lang;
+  if(S.only&&S.plats&&S.plats.size){p.with_watch_providers=[...S.plats].join("|");p.watch_region=CFG.region;p.with_watch_monetization_types="flatrate|free|ads"}
+  return p;
+}
 function norm(m){
-  const f=FILMS.get(m.id)||{id:m.id};
-  Object.assign(f,{t:m.title,ot:m.original_title,y:(m.release_date||"").slice(0,4),poster:m.poster_path,backdrop:m.backdrop_path,s:m.overview,g:m.genre_ids||f.g||[],va:m.vote_average||0,vc:m.vote_count||0,ol:m.original_language});
+  /* TMDB series have "name" where films have "title" */
+  const tv=m.media_type==="tv"||(m.title===undefined&&m.name!==undefined),id=tv?-m.id:m.id;
+  const f=FILMS.get(id)||{id};
+  Object.assign(f,{t:m.title||m.name,ot:m.original_title||m.original_name,y:(m.release_date||m.first_air_date||"").slice(0,4),poster:m.poster_path,backdrop:m.backdrop_path,s:m.overview,g:m.genre_ids||f.g||[],va:m.vote_average||0,vc:m.vote_count||0,ol:m.original_language});
   FILMS.set(f.id,f);return f;
 }
 function scoreFilm(f){
   let s=0,max=0;const why=[];
   if(S.mood.size){
-    max+=40;const hits=[...S.mood].filter(k=>MOOD[k].g.some(g=>f.g.includes(g)));
+    max+=40;const hits=[...S.mood].filter(k=>moodHit(k,f));
     s+=40*hits.length/S.mood.size;
     if(hits.length)why.push("Fits your mood: "+hits.map(k=>MOOD[k].n.toLowerCase()).join(", "));
     if([...moodAvoid()].some(g=>f.g.includes(g)))s-=15;
@@ -1767,12 +1871,13 @@ function scoreFilm(f){
   }
   max+=35;s+=35*clamp((f.va-5.8)/3,0,1);
   if(f.vc)why.push(`Rated ${f.va.toFixed(1)}/10 by ${nf.format(f.vc)} TMDB members`);
-  if(S.who==="family"&&(f.g.includes(10751)||f.g.includes(16))){s+=6;why.push("Works for the whole family")}
-  if(S.who==="friends"&&[35,28,53,27].some(g=>f.g.includes(g))){s+=3;why.push("Good with a group")}
+  if(S.who==="family"&&(f.g.includes(10751)||f.g.includes(16)||f.g.includes(10762))){s+=6;why.push("Works for the whole family")}
+  if(S.who==="friends"&&[35,28,53,27,10759,80].some(g=>f.g.includes(g))){s+=3;why.push("Good with a group")}
   if(S.who==="duo"&&f.g.includes(10749))s+=3;
-  const[a,b]=S.era;if((a>1920||b<2026)&&f.y)why.push(`Released in ${f.y}, inside ${a}–${b===2026?"today":b}`);
+  const[a,b]=S.era;if((a>1920||b<2026)&&f.y)why.push(`${isTv(f)?"First aired":"Released"} in ${f.y}, inside ${a}–${b===2026?"today":b}`);
+  if(isTv(f)&&f.st&&S.status!=="any")why.push(f.ended?"Finished: you can watch it to the end":"Still running: new seasons to come");
   if(S.image==="bw"&&BW_KW)why.push("Shot in black and white");
-  if(f.r&&S.len!=="any")why.push("Runs "+rt(f.r));
+  if(f.r&&S.len!=="any")why.push(isTv(f)?f.r+" min episodes":"Runs "+rt(f.r));
   if(S.lang!=="any"&&f.ol)why.push("Original language: "+langName(f.ol));
   let on=[];
   if(f.prov&&S.plats&&S.plats.size){on=f.prov.flat.filter(p=>S.plats.has(p.id));if(on.length){s+=6;why.push("On "+on.map(p=>p.n).join(" and ")+", in your subscriptions")}}
@@ -1796,7 +1901,7 @@ function renderTopbar(){
   else if(view==="settings")h=brand+`<button class="icon-btn" data-act="config" aria-label="Settings">${icon("settings")}</button>`;
   else if(view==="results")h=`<button class="icon-btn" data-act="edit" aria-label="Back to settings">${icon("arrow_back")}</button><h1>Tonight's picks</h1>${resultsSingle?"":`<button class="icon-btn" data-act="refresh" aria-label="Show 10 more">${icon("refresh")}</button>`}`;
   else if(view==="search")h=`<h1 style="padding-left:12px">Search</h1>`;
-  else if(view==="theatres")h=`<h1 style="padding-left:12px">In theatres</h1>`;
+  else if(view==="theatres")h=`<h1 style="padding-left:12px">${TV()?"On TV now":"In theatres"}</h1>`;
   else if(openList==="__seen")h=`<button class="icon-btn" data-act="listsback" aria-label="Back to lists">${icon("arrow_back")}</button><h1>Seen</h1>`;
   else{const l=openList&&lists.find(x=>x.id===openList);
     h=l?`<button class="icon-btn" data-act="listsback" aria-label="Back to lists">${icon("arrow_back")}</button><h1>${esc(l.name)}</h1>${l.id==="fav"?"":`<button class="icon-btn" data-act="renamelist" aria-label="Rename list">${icon("edit")}</button><button class="icon-btn" data-act="deletelist" aria-label="Delete list">${icon("delete")}</button>`}`
@@ -1883,9 +1988,27 @@ if(window.self!==window.top||location.protocol==="about:"){
 function segSync(el,list,cur,attr){if(!el)return;if(el.children.length!==list.length){el.innerHTML=segHTML(list,cur,attr);return}
   [...el.children].forEach((b,i)=>{const o=list[i],on=o.k===cur;if(b.getAttribute("aria-pressed")!==String(on)){b.setAttribute("aria-pressed",on);b.innerHTML=(o.i?icon(o.i):(on?icon("check"):""))+esc(o.n)}})}
 function segHTML(list,cur,attr){return list.map(o=>`<button data-${attr}="${o.k}" aria-pressed="${o.k===cur}">${o.i?icon(o.i):(o.k===cur?icon("check"):"")}${esc(o.n)}</button>`).join("")}
+function syncMode(){
+  document.querySelectorAll("[data-mode]").forEach(b=>{const on=b.dataset.mode===MODE;b.setAttribute("aria-pressed",on);b.classList.toggle("on",on)});
+  document.documentElement.dataset.mode=MODE;
+  $("#image-row").hidden=TV();$("#status-row").hidden=!TV();
+  $("#len-lab").textContent=TV()?"Episode length":"Length";$("#era-lab").textContent=TV()?"First aired":"Release period";
+  $("#who-hint").textContent=TV()?"Family mode leaves out crime and favours family, kids and animated series.":"Family mode leaves out horror and favours family and animated films.";
+  const nt=$("#nav-theatres");if(nt){const ind=nt.querySelector(".nav-ind");if(!ind.dataset.film)ind.dataset.film=ind.innerHTML;ind.innerHTML=TV()?icon("live_tv"):ind.dataset.film;nt.lastChild.textContent=TV()?"On TV":"In theatres";nt.setAttribute("aria-label",TV()?"On TV":"In theatres")}
+}
+/* Switching keeps who / mood / how well known / period / language / platforms, and resets what differs (genres, length, image, status) */
+function setMode(m){
+  if(m===MODE)return;
+  MODE=m;S.genres=new Set();S.len="any";S.image="any";S.status="any";
+  trending=null;searchSeq++;ranked=[];resultsSingle=false;if(view==="results")go("settings");
+  $("#genres").innerHTML=curGenres().map(([id,n])=>`<button class="chip plain" data-genre="${id}" aria-pressed="false">${n}</button>`).join("");
+  syncMode();syncSettings();
+  if(view==="theatres")renderTheatres(true);
+}
 function buildSettings(){
   $("#moods").innerHTML=MOODS.map(m=>`<button class="mood" data-mood="${m.k}" aria-pressed="false">${icon(m.i)}<span>${m.n}</span></button>`).join("");
-  $("#genres").innerHTML=GENRES.map(([id,n])=>`<button class="chip plain" data-genre="${id}" aria-pressed="false">${n}</button>`).join("");
+  syncMode();
+  $("#genres").innerHTML=curGenres().map(([id,n])=>`<button class="chip plain" data-genre="${id}" aria-pressed="false">${n}</button>`).join("");
   $("#era-presets").innerHTML=ERA_PRESETS.map((p,i)=>`<button class="chip plain" data-era="${i}" aria-pressed="false">${p.n}</button>`).join("");
   $("#plat-hint").textContent=`Your services in ${regionName(CFG.region)}. Tap to select, × to remove, or add the ones you subscribe to.`;
   renderPlats();
@@ -1900,7 +2023,7 @@ function renderPlats(){
     +`<button class="chip ghost" data-act="addplats" id="add-plat">${icon("add")}Add a service</button>`
     +(missingTop?`<button class="plats-restore" data-act="restoreplats">${icon("restart_alt")}Restore the ${DEF_IDS.length} suggestions</button>`:"");
 }
-function hasFilters(st){st=st||S;return !!(st.mood.size||st.who||st.genres.size||st.fame||st.era[0]>1920||st.era[1]<2026||st.image!=="any"||st.len!=="any"||st.lang!=="any"||st.only||(st.plats&&st.plats.size))}
+function hasFilters(st){st=st||S;return !!(st.mood.size||st.who||st.genres.size||st.fame||st.era[0]>1920||st.era[1]<2026||st.image!=="any"||st.len!=="any"||(st.status&&st.status!=="any")||st.lang!=="any"||st.only||(st.plats&&st.plats.size))}
 function syncGo(){const on=hasFilters();$("#go").hidden=!on;$("#go-hint").hidden=on}
 function syncSettings(){
   syncGo();
@@ -1909,20 +2032,22 @@ function syncSettings(){
   renderPlats();
   segSync($("#who"),WHO,S.who,"who");
   segSync($("#image"),IMAGE,S.image,"image");
-  segSync($("#len"),LEN,S.len,"len");
+  segSync($("#len"),curLen(),S.len,"len");
+  segSync($("#status"),STATUS,S.status||"any","status");
   segSync($("#lang"),LANGS,S.lang,"lang");
   $("#mood-val").textContent=S.mood.size?S.mood.size+(S.mood.size>=MAX_MOODS?" of 3 · max":" selected"):"";
   $("#gen-val").textContent=S.genres.size?S.genres.size+(S.genres.size>=MAX_GENRES?" of 5 · max":" selected"):"From your mood";
   const np=S.plats?S.plats.size:0;$("#plat-val").textContent=np?np+" selected":"None yet";
   const fm=$("#fame");fm.value=S.fame;fm.style.setProperty("--fill",(S.fame/4*100)+"%");
-  $("#fame-val").textContent=S.fame?FAME[S.fame-1].t:"Any";$("#fame-note").textContent=S.fame?FAME[S.fame-1].d:"No preference: from blockbusters to rare finds.";
+  $("#fame-val").textContent=S.fame?curFame()[S.fame-1].t:"Any";$("#fame-note").textContent=S.fame?curFame()[S.fame-1].d:(TV()?"No preference: from hit shows to rare finds.":"No preference: from blockbusters to rare finds.");
   document.querySelectorAll("#fame-ticks span").forEach((s,i)=>s.classList.toggle("on",i===S.fame));
   $("#only").setAttribute("aria-checked",S.only);$("#hideseen").setAttribute("aria-checked",S.hideSeen);
   const[a,b]=S.era;
   document.querySelectorAll("[data-era]").forEach(c=>{const p=ERA_PRESETS[+c.dataset.era];const on=p.a===a&&p.b===b;c.setAttribute("aria-pressed",on);c.innerHTML=(on?icon("check"):"")+p.n});
   const eraT=(a===1920&&b===2026)?"Any period":`${a}–${b===2026?"today":b}`;
   const lab=(L,k)=>L.find(o=>o.k===k).n;
-  $("#acc-sum").textContent=[eraT,S.image==="any"?"Any image":lab(IMAGE,S.image),S.len==="any"?"Any length":lab(LEN,S.len),S.lang==="any"?"Any language":lab(LANGS,S.lang)].join(" · ");
+  $("#acc-sum").textContent=(TV()?[eraT,S.len==="any"?"Any length":lab(LEN_TV,S.len),S.status==="any"?"Any status":lab(STATUS,S.status),S.lang==="any"?"Any language":lab(LANGS,S.lang)]
+    :[eraT,S.image==="any"?"Any image":lab(IMAGE,S.image),S.len==="any"?"Any length":lab(LEN,S.len),S.lang==="any"?"Any language":lab(LANGS,S.lang)]).join(" · ");
   save();scheduleCount();
 }
 let countTimer=null,countSeq=0;
@@ -1931,10 +2056,10 @@ function scheduleCount(){
   countTimer=setTimeout(async()=>{
     const seq=++countSeq;
     try{
-      const r=await tmdb("/discover/movie",buildParams(1));if(seq!==countSeq)return;
+      const r=await tmdb("/discover/"+MODE,buildParams(1));if(seq!==countSeq)return;
       const n=r.total_results||0;
-      if(!hasFilters()){$("#count-n").textContent=nf.format(n)+" films";$("#count-t").textContent="in the TMDB catalog";return}
-      $("#count-n").textContent=n?(S.lang==="world"?"Up to ":"")+nf.format(n)+(n===1?" film":" films"):"No film";
+      if(!hasFilters()){$("#count-n").textContent=unitN(n);$("#count-t").textContent="in the TMDB catalog";return}
+      $("#count-n").textContent=n?(S.lang==="world"?"Up to ":"")+unitN(n):(TV()?"No series":"No film");
       $("#count-t").textContent=n===0?"Loosen a setting to see results":n<10?"Loosen a setting for more choice":"in the TMDB catalog";
     }catch(e){if(seq!==countSeq)return;$("#count-n").textContent="Count unavailable";$("#count-t").textContent=e.kind==="auth"?"Check your TMDB key":"You can still search"}
   },400);
@@ -1953,6 +2078,8 @@ $("#v-settings").addEventListener("click",e=>{
   else if(d.act==="restoreplats"){const before=new Set(S.shown);DEF_IDS.forEach(id=>S.shown.add(id));syncSettings();
     snack("Suggestions restored",()=>{S.shown=before;syncSettings()});return}
   else if(d.who)S.who=S.who===d.who?null:d.who;
+  else if(d.mode){setMode(d.mode);return}
+  else if(d.status)S.status=d.status;
   else if(d.image)S.image=d.image;
   else if(d.len)S.len=d.len;
   else if(d.lang)S.lang=d.lang;
@@ -1974,16 +2101,16 @@ const SURPRISE_GOOD=10,SURPRISE_MIN=5;
 function drawCandidate(){
   const c=cloneState(S);
   c.mood=new Set(pick(MOODS.map(m=>m.k),1+Math.round(Math.random())));
-  c.genres=new Set();
+  c.genres=new Set();c.status="any";
   c.fame=1+Math.floor(Math.random()*3);
   const p=ERA_PRESETS[Math.floor(Math.random()*ERA_PRESETS.length)];c.era=[p.a,p.b];
   return c;
 }
-async function countFor(c){const keep=S;S=c;let params;try{params=buildParams(1)}finally{S=keep}const r=await tmdb("/discover/movie",params);return r.total_results||0}
+async function countFor(c){const keep=S;S=c;let params;try{params=buildParams(1)}finally{S=keep}const r=await tmdb("/discover/"+MODE,params);return r.total_results||0}
 let surprising=false;
 async function surprise(){
   if(surprising)return;surprising=true;
-  const btn=$("#shuffle"),label=btn.innerHTML;btn.disabled=true;btn.innerHTML=icon("hourglass_top")+"Finding films…";
+  const btn=$("#shuffle"),label=btn.innerHTML;btn.disabled=true;btn.innerHTML=icon("hourglass_top")+(TV()?"Finding series…":"Finding films…");
   try{
     let best=null,bestN=-1;
     for(let i=0;i<6&&bestN<SURPRISE_GOOD;i++){const c=drawCandidate(),n=await countFor(c);if(n>bestN){best=c;bestN=n}}
@@ -2013,21 +2140,22 @@ async function surprise(){
 
 /* ================= Search & results ================= */
 /* No duplicates anywhere: one entry per film (id, then title + year) and per streaming service (name without "with Ads" variants) */
-const filmKey=m=>String((m.title||m.t||"")).toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()+"|"+String(m.release_date||m.y||"").slice(0,4);
+const filmKey=m=>String((m.title||m.name||m.t||"")).toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()+"|"+String(m.release_date||m.first_air_date||m.y||"").slice(0,4)+(m.name!==undefined&&m.title===undefined||m.id<0?"|tv":"");
 const provKey=n=>String(n||"").toLowerCase().replace(/\s*(standard|basic|essential)?\s*with ads$/,"").replace(/\s+/g," ").trim();
 function uniqFilms(arr,get=x=>x){const ids=new Set(),keys=new Set();return arr.filter(x=>{const m=get(x);if(!m)return false;const k=filmKey(m);if(ids.has(m.id)||(k.length>2&&keys.has(k)))return false;ids.add(m.id);keys.add(k);return true})}
 async function fetchMore(pages){
   const start=pool.page+1,end=Math.min(pool.page+pages,pool.total,500);
   if(start>end)return 0;
-  const res=await Promise.all(Array.from({length:end-start+1},(_,i)=>tmdb("/discover/movie",buildParams(start+i))));
+  const res=await Promise.all(Array.from({length:end-start+1},(_,i)=>tmdb("/discover/"+MODE,buildParams(start+i))));
   pool.page=end;pool.total=res[0].total_pages||0;pool.results=res[0].total_results||0;
   const batch=[];
   res.forEach(r=>(r.results||[]).forEach(m=>{
-    if(pool.seen.has(m.id))return;pool.seen.add(m.id);
+    const id=TV()?-m.id:m.id;
+    if(pool.seen.has(id))return;pool.seen.add(id);
     const fk=filmKey(m);if(pool.keys.has(fk))return;pool.keys.add(fk);
     if(S.lang==="world"&&(m.original_language==="fr"||m.original_language==="en"))return;
-    if(S.hideSeen&&seen[m.id])return;
-    batch.push(scoreFilm(norm(m)));
+    if(S.hideSeen&&seen[id])return;
+    batch.push(scoreFilm(norm(TV()?Object.assign({media_type:"tv"},m):m)));
   }));
   batch.sort((x,y)=>y.pct-x.pct||y.f.vc-x.f.vc);
   ranked.push(...batch);  /* later pages are appended after: lower quality on refresh */
@@ -2035,9 +2163,22 @@ async function fetchMore(pages){
 }
 async function enrich(f){
   if(f.enriched)return f;
-  const d=await tmdb("/movie/"+f.id,{language:CFG.lang,append_to_response:"credits,watch/providers"});
+  const d=await tmdb("/"+media(f)+"/"+tid(f),{language:CFG.lang,append_to_response:"credits,watch/providers"});
   const crew=(d.credits&&d.credits.crew)||[];
-  Object.assign(f,{
+  if(isTv(f)){
+    const er=(d.episode_run_time||[]).filter(Boolean),last=d.last_air_date&&d.last_air_date.slice(0,4);
+    Object.assign(f,{
+      t:d.name||f.t,ot:d.original_name,y:(d.first_air_date||"").slice(0,4)||f.y,
+      poster:d.poster_path||f.poster,backdrop:d.backdrop_path||f.backdrop,
+      s:d.overview||f.s,g:(d.genres||[]).map(x=>x.id),va:d.vote_average||f.va,vc:d.vote_count||f.vc,ol:d.original_language,
+      r:er.length?Math.round(er.reduce((a,b)=>a+b,0)/er.length):(d.last_episode_to_air&&d.last_episode_to_air.runtime)||null,tag:d.tagline,
+      ns:d.number_of_seasons||0,ne:d.number_of_episodes||0,st:d.status||"",ended:/ended|canceled/i.test(d.status||""),
+      yEnd:/ended|canceled/i.test(d.status||"")&&last&&last!==(d.first_air_date||"").slice(0,4)?last:"",
+      net:(d.networks||[]).map(n=>n.name).slice(0,2).join(", "),
+      d:(d.created_by||[]).map(c=>c.name).slice(0,2).join(" & ")||(d.networks&&d.networks[0]?d.networks[0].name:"")||"Creator unknown",
+      cast:((d.credits&&d.credits.cast)||[]).slice(0,4).map(c=>c.name)
+    });
+  }else Object.assign(f,{
     t:d.title||f.t,ot:d.original_title,y:(d.release_date||"").slice(0,4)||f.y,
     poster:d.poster_path||f.poster,backdrop:d.backdrop_path||f.backdrop,
     s:d.overview||f.s,g:(d.genres||[]).map(x=>x.id),va:d.vote_average||f.va,vc:d.vote_count||f.vc,ol:d.original_language,
@@ -2057,7 +2198,7 @@ async function enrich(f){
 async function search(){
   const seq=++searchSeq;
   resultsSingle=false;ranked=[];round=1;maxRound=1;pool={page:0,total:1,results:0,seen:new Set(),keys:new Set()};
-  go("results");showLoading("Searching the TMDB catalog");
+  go("results");showLoading(TV()?"Searching the TMDB series catalog":"Searching the TMDB catalog");
   try{await fetchMore(3);if(seq!==searchSeq)return;await renderRound(seq)}
   catch(e){if(seq===searchSeq)showError(e)}
 }
@@ -2089,7 +2230,7 @@ async function renderRound(seq){
   const v=$("#v-results");
   if(!slice.length){
     if(ranked.length)maxRound=Math.max(1,round-1);
-    v.innerHTML=`<div class="empty g"><div class="halo">${icon("movie_off")}</div><h2>${ranked.length?"That's every film that fits":"Nothing fits these settings"}</h2><p>${ranked.length?`You've seen all ${ranked.length} matches. Widen the period or turn off “Only my platforms” for more.`:"Try a wider period, another discovery level, or turn off “Only my platforms”."}</p><div class="hero-actions"><button class="btn filled" data-act="edit">${icon("tune")}Edit settings</button>${ranked.length?`<button class="btn outlined" data-act="restart">${icon("replay")}Back to best matches</button>`:""}</div></div>`;
+    v.innerHTML=`<div class="empty g"><div class="halo">${icon("movie_off")}</div><h2>${ranked.length?(TV()?"That's every series that fits":"That's every film that fits"):"Nothing fits these settings"}</h2><p>${ranked.length?`You've seen all ${ranked.length} matches. Widen the period or turn off “Only my platforms” for more.`:"Try a wider period, another discovery level, or turn off “Only my platforms”."}</p><div class="hero-actions"><button class="btn filled" data-act="edit">${icon("tune")}Edit settings</button>${ranked.length?`<button class="btn outlined" data-act="restart">${icon("replay")}Back to best matches</button>`:""}</div></div>`;
     return;
   }
   await Promise.all(slice.map(r=>enrich(r.f).catch(()=>null)));
@@ -2101,9 +2242,9 @@ async function renderRound(seq){
   const hero=first?rescored[0]:null,rest=first?rescored.slice(1):rescored;
   v.innerHTML=`
     <div class="sum-chips g" aria-label="Your settings">${summaryChips()}</div>
-    ${first?`<p class="ranked-from g">Ranked from ${nf.format(pool.results)} matching films</p>`
+    ${first?`<p class="ranked-from g">Ranked from ${nf.format(pool.results)} matching ${unit(2)}</p>`
       :`<div class="round-head g"><div><span class="round-pill">${icon("trending_down")}Round ${round} · looser matches</span>
-        <h2>Next ${rescored.length} picks</h2><p>Picks ${start+1}–${start+rescored.length} from ${nf.format(pool.results)} matching films</p></div></div>`}
+        <h2>Next ${rescored.length} picks</h2><p>Picks ${start+1}–${start+rescored.length} from ${nf.format(pool.results)} matching ${unit(2)}</p></div></div>`}
     ${hero?pickHTML(hero):""}
     <section class="runners g" aria-labelledby="ru-t">
       <h3 class="sec-title" id="ru-t">${first?"Also good tonight":"Ranked for you"}</h3>
@@ -2162,6 +2303,12 @@ function platLogos(f,max){
   if(!show.length)return `<span class="noplat">${f.prov&&(f.prov.rent.length||f.prov.buy.length)?"To rent or buy":"Not streaming in "+esc(regionName(CFG.region))}</span>`;
   return show.map(p=>p.logo?`<img src="${img("w92",p.logo)}" alt="${esc(p.n)}" title="${esc(p.n)}">`:"").join("")+`<span>${mine.length?"On your platforms":"Streaming"}</span>`;
 }
+/* "2019" · "2019–2023" (finished) · "2019–" (still running) */
+function yearsOf(f){if(!isTv(f)||!f.st)return f.y||"";return f.ended?(f.yEnd?f.y+"–"+f.yEnd:f.y):f.y+"–"}
+/* films: 2h 02 · series: 3 seasons · 24 episodes · 50 min */
+function lengthOf(f){if(!isTv(f))return f.r?rt(f.r):"";const p=[];if(f.ns)p.push(plural(f.ns,"season"));if(f.ne)p.push(plural(f.ne,"episode"));if(f.r)p.push(f.r+" min");return p.join(" · ")}
+function statusOf(f){return isTv(f)&&f.st?(f.ended?"Finished":"Ongoing"):""}
+const tvTag=f=>isTv(f)?`<span class="tv-tag">Series</span>`:"";
 function pickHTML(r){
   const f=r.f,fav=isFav(f.id),saved=inAnyCustom(f.id),w=watchTarget(f);
   const why=r.why.filter(x=>!/^Rated /.test(x)).slice(0,3);
@@ -2171,15 +2318,16 @@ function pickHTML(r){
       <button class="pick-poster" data-open="${f.id}" aria-label="Details for ${esc(f.t)}">${posterHTML(f,"w500")}</button>
       <div class="pick-info">
         <h2 id="pick-t">${esc(f.t)}</h2>
-        <p class="pick-by"><b>${esc(f.y||"")}</b>${f.d?" · "+esc(f.d):""}</p>
-        ${f.r?`<p class="pick-len">${icon("schedule")}${rt(f.r)}</p>`:""}
+        <p class="pick-by"><b>${esc(yearsOf(f))}</b>${f.d?" · "+esc(f.d):""}</p>
+        ${lengthOf(f)?`<p class="pick-len">${icon(isTv(f)?"live_tv":"schedule")}${esc(lengthOf(f))}</p>`:""}
+        ${statusOf(f)?`<p class="pick-status ${f.ended?"done":""}">${esc(statusOf(f))}</p>`:""}
         ${f.vc?`<p class="pick-rate">${icon("star",1)}${f.va.toFixed(1)} · ${nf.format(f.vc)} votes</p>`:""}
         <div class="pick-plats">${platLogos(f,3)}</div>
       </div>
     </div>
     ${why.length?`<ul class="pick-why">${why.map(x=>`<li>${icon("check_circle")}<span>${esc(x)}</span></li>`).join("")}</ul>`:""}
     <p class="pick-desc">${esc(f.s||"No synopsis available in this language yet.")}</p>
-    <button class="pick-more" data-open="${f.id}">Read more about this film${icon("arrow_back")}</button>
+    <button class="pick-more" data-open="${f.id}">${isTv(f)?"Read more about this series":"Read more about this film"}${icon("arrow_back")}</button>
     <div class="pick-actions">
       <button class="d-act${seen[f.id]?" on":""}" data-seen="${f.id}" aria-pressed="${!!seen[f.id]}" aria-label="${seen[f.id]?"Seen. Tap to remove from Seen":"Mark as seen"}">${icon("seen",!!seen[f.id])}<span>${seen[f.id]?"Watched":"Mark seen"}</span></button>
       <button class="d-act${saved?" on":""}" data-addlist="${f.id}" aria-label="${saved?"Saved in a list. Change lists":"Save to a list"}">${icon(saved?"bookmark_added":"bookmark_add",saved)}<span>${saved?"Saved":"Save"}</span></button>
@@ -2188,13 +2336,13 @@ function pickHTML(r){
 }
 function rowRankHTML(r,rank){
   const f=r.f,saved=inAnyCustom(f.id),why=r.why.find(x=>!/^Rated /.test(x))||r.why[0]||"";
-  const tags=[...S.mood].map(k=>MOOD[k]).filter(m=>m&&m.g.some(g=>(f.g||[]).includes(g))).slice(0,2);
+  const tags=[...S.mood].filter(k=>MOOD[k]&&moodHit(k,f)).map(k=>MOOD[k]).slice(0,2);
   return `<li class="ritem">
     <button class="ritem-open" data-open="${f.id}">
       <span class="rank" aria-hidden="true">${rank}</span>
       <span class="thumb">${posterHTML(f,"w185",true)}</span>
       <span class="rtxt"><span class="rhead"><b>${esc(f.t)}</b><em class="rpct">${r.pct}%</em></span>
-        <small class="rmeta">${esc([f.y,f.d].filter(Boolean).join(" · "))}</small>${seenTag(f.id)}
+        <small class="rmeta">${esc([yearsOf(f),f.d].filter(Boolean).join(" · "))}</small>${isTv(f)&&f.ns?`<small class="rlen">${esc([plural(f.ns,"season"),f.r?f.r+" min":"",statusOf(f)].filter(Boolean).join(" · "))}</small>`:""}${seenTag(f.id)}
         ${tags.length?`<span class="rtags">${tags.map(m=>`<span class="rtag">${icon(m.i)}${esc(m.n)}</span>`).join("")}</span>`:why?`<small class="rwhy">${esc(why)}</small>`:""}
         <span class="rplat">${platLogos(f,3)}</span></span>
     </button>
@@ -2205,11 +2353,13 @@ function summaryChips(){
   const c=[];
   S.mood.forEach(k=>c.push([MOOD[k].i,MOOD[k].n]));
   const w=WHO.find(o=>o.k===S.who);if(w)c.push([w.i,w.n]);
+  c.unshift(TV()?["live_tv","Series"]:["movie","Films"]);
   S.genres.forEach(g=>c.push(["label",GNAME[g]]));
-  if(S.fame)c.push(["insights",FAME[S.fame-1].n]);
+  if(S.fame)c.push(["insights",curFame()[S.fame-1].n]);
   if(S.era[0]>1920||S.era[1]<2026)c.push(["calendar_month",`${S.era[0]}–${S.era[1]===2026?"today":S.era[1]}`]);
   if(S.image!=="any")c.push(["contrast",IMAGE.find(o=>o.k===S.image).n]);
-  if(S.len!=="any")c.push(["schedule",LEN.find(o=>o.k===S.len).n]);
+  if(S.len!=="any")c.push(["schedule",curLen().find(o=>o.k===S.len).n]);
+  if(TV()&&S.status!=="any")c.push(["check_circle",STATUS.find(o=>o.k===S.status).n]);
   if(S.lang!=="any")c.push(["translate",LANGS.find(o=>o.k===S.lang).n]);
   if(S.only&&S.plats&&S.plats.size)c.push(["live_tv","My platforms only"]);
   return c.map(([i,n])=>`<button class="assist" data-act="edit">${icon(i)}${esc(n)}</button>`).join("");
@@ -2284,7 +2434,7 @@ async function openDetail(id,from){
   const d=$("#detail");$("#d-scroll").scrollTop=0;
   d.classList.add("open");d.setAttribute("aria-hidden","false");
   if(!f||!f.enriched){
-    $("#d-scroll").innerHTML=`<div class="loading g" style="padding-top:120px"><div class="lin"></div><p>Loading film details</p></div>`;$("#d-actions").innerHTML="";
+    $("#d-scroll").innerHTML=`<div class="loading g" style="padding-top:120px"><div class="lin"></div><p>${isTv(id)?"Loading series details":"Loading film details"}</p></div>`;$("#d-actions").innerHTML="";
     try{f=FILMS.get(id)||{id};await enrich(f)}
     catch(e){if(detailId===id)$("#d-scroll").innerHTML=`<div class="empty g" style="padding-top:120px"><div class="halo">${icon("error")}</div><h2>Couldn't load this film</h2><p>${esc(errText(e))}</p></div>`;return}
     if(detailId!==id)return;
@@ -2296,14 +2446,14 @@ function renderDetail(f){
   const r=ranked.find(x=>x.f.id===f.id)?scoreFilm(f):null;
   const sel=S.plats||new Set();
   const flat=f.prov.flat.slice().sort((a,b)=>(sel.has(b.id)?1:0)-(sel.has(a.id)?1:0));
-  const tmdbWatch=f.prov.link||`https://www.themoviedb.org/movie/${f.id}/watch?locale=${CFG.region}`;
+  const tmdbWatch=f.prov.link||`https://www.themoviedb.org/${media(f)}/${tid(f)}/watch?locale=${CFG.region}`;
   const row=(p,sub,mine)=>{const u=searchUrl(p.n,f.t)||tmdbWatch;return `<div class="wrow${mine?" mine":""}"><span class="wav">${p.logo?`<img src="${img("w92",p.logo)}" alt="">`:icon("live_tv")}</span><div class="wtxt"><b>${esc(p.n)}</b><small>${sub}</small></div><a class="btn ${mine?"filled":"outlined"}" href="${esc(u)}" data-app="${esc(p.n)}" target="_blank" rel="noopener">Open${icon("open_in_new")}</a></div>`};
   let rows=flat.map(p=>row(p,sel.has(p.id)?"In your subscriptions":"Subscription",sel.has(p.id))).join("");
   const rb=[];const seen=new Set();[...f.prov.rent,...f.prov.buy].forEach(p=>{const k=provKey(p.n);if(!seen.has(p.id)&&!seen.has(k)){seen.add(p.id);seen.add(k);rb.push(p.n)}});
   if(rb.length)rows+=`<div class="wrow"><span class="wav">${icon("shopping_bag")}</span><div class="wtxt"><b>Rent or buy</b><small>${esc(rb.slice(0,4).join(", "))}${rb.length>4?" and more":""}</small></div><a class="btn outlined" href="${esc(tmdbWatch)}" target="_blank" rel="noopener">Prices${icon("open_in_new")}</a></div>`;
   if(!rows)rows=`<p class="muted">Not available to stream, rent or buy in ${esc(regionName(CFG.region))} right now.</p>`;
   const why=r?(r.why.length?r.why:["Closest match left for these settings"]):[];
-  const moods=MOODS.filter(m=>m.g.some(g=>f.g.includes(g))).slice(0,3);
+  const moods=MOODS.filter(m=>moodHit(m.k,f)).slice(0,3);
   $("#d-scroll").innerHTML=`
     <div class="d-backdrop">${f.backdrop?`<img src="${img("w780",f.backdrop)}" alt="">`:""}</div>
     <div class="g">
@@ -2311,15 +2461,17 @@ function renderDetail(f){
         <div class="d-poster">${posterHTML(f,"w342")}</div>
         <div class="d-title">
           ${r?`<span class="match">${icon("auto_awesome",1)}${r.pct}% match</span>`:""}
+          ${isTv(f)?`<span class="tv-tag">Series</span>`:""}
           <h2>${esc(f.t)}</h2>
           ${f.ot&&f.ot!==f.t?`<p class="orig">${esc(f.ot)}</p>`:""}
         </div>
       </div>
       ${f.tag?`<p class="tagline">${esc(f.tag)}</p>`:""}
-      <p class="d-by">Directed by <b>${esc(f.d)}</b>${f.cast&&f.cast.length?`<br><span style="color:var(--on-surface-variant)">With ${esc(f.cast.join(", "))}</span>`:""}</p>
+      <p class="d-by">${isTv(f)?"Created by":"Directed by"} <b>${esc(f.d)}</b>${f.cast&&f.cast.length?`<br><span style="color:var(--on-surface-variant)">With ${esc(f.cast.join(", "))}</span>`:""}</p>
       <div class="facts">
-        ${f.y?`<span>${icon("calendar_month")}${esc(f.y)}</span>`:""}
-        ${f.r?`<span>${icon("schedule")}${rt(f.r)}</span>`:""}
+        ${f.y?`<span>${icon("calendar_month")}${esc(yearsOf(f))}</span>`:""}
+        ${isTv(f)?`${f.ns?`<span>${icon("live_tv")}${esc(plural(f.ns,"season"))} · ${esc(plural(f.ne,"episode"))}</span>`:""}${f.r?`<span>${icon("schedule")}${f.r} min episodes</span>`:""}${statusOf(f)?`<span>${icon(f.ended?"check_circle":"refresh")}${esc(statusOf(f))}${f.net?" · "+esc(f.net):""}</span>`:""}`
+          :f.r?`<span>${icon("schedule")}${rt(f.r)}</span>`:""}
         ${f.ol?`<span>${icon("translate")}${esc(langName(f.ol))}</span>`:""}
         ${f.vc?`<span>${icon("star",1)}${f.va.toFixed(1)} · ${nf.format(f.vc)} votes</span>`:""}
       </div>
@@ -2334,7 +2486,7 @@ function renderDetail(f){
   const best=flat[0];
   const mainUrl=best?(searchUrl(best.n,f.t)||tmdbWatch):tmdbWatch;
   const svd=inAnyCustom(f.id);
-  if(detailFrom==="theatres"){$("#d-actions").innerHTML=`<a class="btn filled" href="${esc(showtimesUrl(f))}" target="_blank" rel="noopener">${icon("ticket",1)}<span>Find showtimes</span></a>`;syncDetailFav();return}
+  if(detailFrom==="theatres"&&!isTv(f)){$("#d-actions").innerHTML=`<a class="btn filled" href="${esc(showtimesUrl(f))}" target="_blank" rel="noopener">${icon("ticket",1)}<span>Find showtimes</span></a>`;syncDetailFav();return}
   $("#d-actions").innerHTML="";
   syncDetailFav();
 }
@@ -2386,7 +2538,7 @@ function renderLists(){
   if(l){
     const ids=l.films.slice().reverse();
     v.innerHTML=ids.length?`<div class="g"><p class="fav-count">${plural(ids.length,"film")}, newest first</p><div class="list">${ids.map(id=>{const m=meta[id]||{id,t:"Film"};
-      return `<div class="item"><button class="item-open" data-open="${id}"><span class="thumb">${posterHTML(m,"w185",true)}</span><span class="item-txt"><b>${esc(m.t)}</b><small>${esc(m.y||"")}${m.d?" · "+esc(m.d):""}</small>${seenTag(id)}</span></button>${seenBtn(id)}<button class="icon-btn" data-remove="${id}" aria-label="Remove ${esc(m.t)} from ${esc(l.name)}">${icon("close")}</button></div>`}).join("")}</div></div>`
+      return `<div class="item"><button class="item-open" data-open="${id}"><span class="thumb">${posterHTML(m,"w185",true)}</span><span class="item-txt"><b>${esc(m.t)}</b>${tvTag(id)}<small>${esc(m.y||"")}${m.d?" · "+esc(m.d):""}</small>${seenTag(id)}</span></button>${seenBtn(id)}<button class="icon-btn" data-remove="${id}" aria-label="Remove ${esc(m.t)} from ${esc(l.name)}">${icon("close")}</button></div>`}).join("")}</div></div>`
       :`<div class="empty g"><div class="halo">${icon(l.id==="fav"?"favorite":"bookmark")}</div><h2>No films in ${esc(l.name)} yet</h2><p>${l.id==="fav"?"Tap the bookmark on a film to add it here.":"Search or discover a film, then tap the bookmark to add it here."}</p><button class="btn filled" data-act="gosearch">${icon("search")}Search films</button></div>`;
     return;
   }
@@ -2494,8 +2646,8 @@ function thRowHTML(r,i,ranked){
   const why=ranked?(r.why.find(x=>!/^Rated /.test(x)&&!/^On /.test(x))||""):"";
   return `<li class="ritem"><button class="ritem-open" data-open="${f.id}">
       <span class="rank" aria-hidden="true">${i+1}</span><span class="thumb">${posterHTML(f,"w185",true)}</span>
-      <span class="rtxt"><b>${esc(f.t)}</b><small>${ranked?`<em>${r.pct}%</em> · `:""}${esc(outLabel(f))}${g?" · "+esc(g):""}</small>${why?`<small class="rwhy">${esc(why)}</small>`:f.vc?`<small class="rwhy">${icon("star",1)} ${f.va.toFixed(1)} · ${nf.format(f.vc)} votes</small>`:""}${seenTag(f.id)}</span>
-    </button>${seenBtn(f.id)}<a class="icon-btn th-st" href="${esc(showtimesUrl(f))}" target="_blank" rel="noopener" aria-label="Showtimes for ${esc(f.t)}">${icon("ticket")}</a></li>`;
+      <span class="rtxt"><b>${esc(f.t)}</b><small>${ranked?`<em>${r.pct}%</em> · `:""}${esc(isTv(f)?yearsOf(f):outLabel(f))}${g?" · "+esc(g):""}</small>${why?`<small class="rwhy">${esc(why)}</small>`:f.vc?`<small class="rwhy">${icon("star",1)} ${f.va.toFixed(1)} · ${nf.format(f.vc)} votes</small>`:""}${seenTag(f.id)}</span>
+    </button>${seenBtn(f.id)}${isTv(f)?`<button class="icon-btn" data-addlist="${f.id}" aria-label="${inAnyCustom(f.id)?"Saved in a list. Change lists":"Save to a list"}">${icon(inAnyCustom(f.id)?"bookmark_added":"bookmark_add",inAnyCustom(f.id))}</button>`:`<a class="icon-btn th-st" href="${esc(showtimesUrl(f))}" target="_blank" rel="noopener" aria-label="Showtimes for ${esc(f.t)}">${icon("ticket")}</a>`}</li>`;
 }
 /* --- cinemas nearby (OpenStreetMap) --- */
 async function loadCinemas(){
@@ -2523,7 +2675,26 @@ async function loadCinemas(){
       <a class="icon-btn" href="${esc(map)}" target="_blank" rel="noopener" aria-label="Open ${esc(c.name)} in Maps">${icon("map_pin")}</a></li>`}).join("")}</ul>`;
 }
 /* --- render the tab --- */
+async function renderOnTv(){
+  const body=$("#th-body"),ranked=hasFilters();body.dataset.mode="tv";
+  body.innerHTML=`<section class="g th-sec"><div class="th-h"><h2>New episodes this week</h2><span>${esc(regionName(CFG.region))}</span></div><div id="th-films">${loadingHTML("Loading series on air")}</div>
+    <p class="fineprint">Series with a new episode in the next 7 days. Data from TMDB.</p></section>`;
+  try{
+    if(!thFilms.tv){const pages=await Promise.all([1,2].map(page=>tmdb("/tv/on_the_air",{language:CFG.lang,page})));
+      thFilms.tv=uniqFilms(pages.flatMap(r=>r.results||[]).filter(m=>!(m.genre_ids||[]).some(g=>[10763,10767,10766].includes(g))));}
+    let rows=thFilms.tv.map(m=>scoreFilm(norm(Object.assign({media_type:"tv"},m)))).filter(r=>!(S.hideSeen&&seen[r.f.id]));
+    if(ranked)rows.sort((a,b)=>b.pct-a.pct||b.f.vc-a.f.vc);
+    const shown=rows.slice(0,thMore?30:12);
+    const note=ranked?`Ranked for your Discover filters: ${esc(summaryText())}`:`Most popular first. Pick a mood in Discover to rank these for you.`;
+    $("#th-films").innerHTML=rows.length?`<p class="th-note">${note}</p><ol class="rlist">${shown.map((r,i)=>thRowHTML(r,i,ranked)).join("")}</ol>${rows.length>shown.length?`<div class="more-row"><button class="btn tonal" data-thmore>${icon("expand_more")}Show more series</button></div>`:""}`
+      :`<p class="th-hint">No series on air right now.</p>`;
+  }catch(e){$("#th-films").innerHTML=`<p class="th-hint">${esc(errText(e))}</p>`}
+}
 async function renderTheatres(reload){
+  $(".th-top").hidden=TV();
+  if(TV()){if(reload||!$("#th-films"))renderOnTv();return}
+  if(reload&&$("#th-body").dataset.mode==="tv")$("#th-body").innerHTML="";
+  $("#th-body").dataset.mode="movie";
   renderPlaceBar();
   const body=$("#th-body"),cc=thRegion(),ranked=hasFilters();
   if(reload||!body.innerHTML){
@@ -2546,6 +2717,7 @@ function summaryText(){const p=[];S.mood.forEach(k=>p.push(MOOD[k].n));S.genres.
 $("#th-body").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.open){openDetail(+b.dataset.open,"theatres");return}
+  if(b.dataset.addlist){openSheet(+b.dataset.addlist);return}
   if(b.dataset.thmore!==undefined){thMore=true;renderTheatres(false)}
 });
 
@@ -2750,7 +2922,7 @@ $("#q-clear").onclick=()=>{$("#q").value="";$("#q-clear").hidden=true;runSearch(
 function rowHTML(f){
   const saved=inAnyCustom(f.id);
   const sub=[f.y,(f.g||[]).map(g=>GNAME[g]).filter(Boolean).slice(0,2).join(", ")].filter(Boolean).join(" · ");
-  return `<div class="item"><button class="item-open" data-open="${f.id}"><span class="thumb">${posterHTML(f,"w185",true)}</span><span class="item-txt"><b>${esc(f.t)}</b>${sub?`<small>${esc(sub)}</small>`:""}${f.ot&&f.ot!==f.t?`<small class="orig">${esc(f.ot)}</small>`:""}${f.vc?`<small class="rate">${icon("star",1)}${f.va.toFixed(1)} · ${nf.format(f.vc)} votes</small>`:""}${seenTag(f.id)}</span></button>${seenBtn(f.id)}<button class="icon-btn" data-addlist="${f.id}" aria-label="${saved?"Saved in a list. Change lists":"Save to a list"}">${icon(saved?"bookmark_added":"bookmark_add",saved)}</button></div>`;
+  return `<div class="item"><button class="item-open" data-open="${f.id}"><span class="thumb">${posterHTML(f,"w185",true)}</span><span class="item-txt"><b>${esc(f.t)}</b>${tvTag(f)}${sub?`<small>${esc(sub)}</small>`:""}${f.ot&&f.ot!==f.t?`<small class="orig">${esc(f.ot)}</small>`:""}${f.vc?`<small class="rate">${icon("star",1)}${f.va.toFixed(1)} · ${nf.format(f.vc)} votes</small>`:""}${seenTag(f.id)}</span></button>${seenBtn(f.id)}<button class="icon-btn" data-addlist="${f.id}" aria-label="${saved?"Saved in a list. Change lists":"Save to a list"}">${icon(saved?"bookmark_added":"bookmark_add",saved)}</button></div>`;
 }
 const loadingHTML=t=>`<div class="loading g"><div class="lin"></div><p>${esc(t)}</p></div>`;
 async function runSearch(q,more){
@@ -2758,13 +2930,15 @@ async function runSearch(q,more){
   if(q.length<2){qState={q:"",page:0,total:0,count:0,items:[]};
     if(trending){renderTrending();return}
     box.innerHTML=loadingHTML("Loading what's trending");
-    try{const r=await tmdb("/trending/movie/week",{language:CFG.lang});if(seq!==qSeq)return;trending=uniqFilms((r.results||[]).map(norm)).slice(0,20);renderTrending()}
+    try{const r=await tmdb("/trending/"+MODE+"/week",{language:CFG.lang});if(seq!==qSeq)return;trending=uniqFilms((r.results||[]).map(m=>norm(TV()?Object.assign({media_type:"tv"},m):m))).slice(0,20);renderTrending()}
     catch(e){if(seq===qSeq)box.innerHTML=`<div class="empty g"><div class="halo">${icon("error")}</div><h2>Couldn't load suggestions</h2><p>${esc(errText(e))}</p></div>`}
     return;
   }
   if(!more){qState={q,page:0,total:0,count:0,items:[]};box.innerHTML=loadingHTML(`Searching for “${q}”`)}
   try{
-    const r=await tmdb("/search/movie",{query:q,language:CFG.lang,include_adult:false,page:qState.page+1});
+    /* one search for films and series: each series carries a "Series" tag */
+    const r=await tmdb("/search/multi",{query:q,language:CFG.lang,include_adult:false,page:qState.page+1});
+    r.results=(r.results||[]).filter(m=>m.media_type==="movie"||m.media_type==="tv");
     if(seq!==qSeq)return;
     qState.page=r.page||1;qState.total=r.total_pages||0;qState.count=r.total_results||0;
     qState.items=uniqFilms([...qState.items,...(r.results||[]).map(norm)]);
@@ -2772,11 +2946,11 @@ async function runSearch(q,more){
   }catch(e){if(seq!==qSeq)return;box.innerHTML=`<div class="empty g"><div class="halo">${icon(e.kind==="network"?"wifi_off":"error")}</div><h2>Search didn't finish</h2><p>${esc(errText(e))}</p><button class="btn filled" data-act="qretry">${icon("refresh")}Try again</button></div>`}
 }
 function renderTrending(){
-  searchBox().innerHTML=`<div class="g"><p class="sec-title">Trending this week</p><div class="list">${trending.map(rowHTML).join("")}</div></div>`;
+  searchBox().innerHTML=`<div class="g"><p class="sec-title">${TV()?"Trending series this week":"Trending this week"}</p><div class="list">${trending.map(rowHTML).join("")}</div></div>`;
 }
 function renderSearch(){
   const box=searchBox();
-  if(!qState.items.length){box.innerHTML=`<div class="empty g"><div class="halo">${icon("search_off")}</div><h2>No film found</h2><p>Nothing matches “${esc(qState.q)}”. Check the spelling, or try the original title.</p></div>`;return}
+  if(!qState.items.length){box.innerHTML=`<div class="empty g"><div class="halo">${icon("search_off")}</div><h2>Nothing found</h2><p>Nothing matches “${esc(qState.q)}”. Check the spelling, or try the original title.</p></div>`;return}
   box.innerHTML=`<div class="g"><p class="sec-title">${plural(qState.count,"result")} for “${esc(qState.q)}”</p><div class="list">${qState.items.map(rowHTML).join("")}</div></div>`
     +(qState.page<qState.total?`<div class="more-row"><button class="btn tonal" data-act="qmore">${icon("expand_more")}More results</button></div>`:"");
 }

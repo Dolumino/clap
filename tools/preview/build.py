@@ -37,6 +37,20 @@ FILMS = [
  (13,"The Thing","The Thing","1982","John Carpenter",109,[27,878,9648],8.0,7000,"en",190,"Man is the warmest place to hide.","An Antarctic research team takes in a shape-shifting creature that can imitate any of them. Trust collapses fast.",[16,2]),
  (14,"Cléo from 5 to 7","Cléo de 5 à 7","1962","Agnès Varda",90,[18],7.6,600,"fr",0,"","A singer wanders Paris in near real time while waiting for test results.",[4,15,18]),
 ]
+# ---------- Sample series (real titles and creators; artwork is generated) ----------
+# id, name, original, first year, creator, episode min, genres, rating, votes, lang, hue, status, last year, seasons, episodes, overview, providers
+SERIES = [
+ (1,"The Bureau","Le Bureau des Légendes","2015","Éric Rochant",52,[18,10768,80],8.3,900,"fr",20,"Ended","2020",5,50,"Agents of France's foreign intelligence service live under false identities abroad. One of them comes home and refuses to let his cover go.",[3]),
+ (2,"Severance","Severance","2022","Dan Erickson",50,[18,9648,10765],8.4,2600,"en",190,"Returning Series","2025",2,19,"Office workers have their memories surgically split between work and home. Their work selves start to ask what the company really does.",[6]),
+ (3,"The Bear","The Bear","2022","Christopher Storer",32,[18,35],8.1,1400,"en",30,"Returning Series","2025",4,38,"A young chef from fine dining comes home to run his late brother's chaotic Chicago sandwich shop.",[5]),
+ (4,"Fleabag","Fleabag","2016","Phoebe Waller-Bridge",26,[35,18],8.1,1700,"en",350,"Ended","2019",2,12,"A dry-witted, grieving Londoner tries to keep her café and her family together, talking straight to the camera all the way.",[2]),
+ (5,"Dark","Dark","2017","Baran bo Odar & Jantje Friese",55,[80,18,10765,9648],8.4,6900,"de",230,"Ended","2020",3,26,"A child goes missing in a small German town, and four families find a cave that links their past and future.",[1]),
+ (6,"Call My Agent!","Dix pour cent","2015","Fanny Herrero",52,[35,18],7.9,700,"fr",45,"Ended","2020",4,24,"The agents of a Paris talent agency juggle real stars, playing themselves, while the agency itself falls apart.",[1]),
+ (7,"Arcane","Arcane","2021","Christian Linke & Alex Yee",40,[16,10765,10759,18],8.7,4500,"en",280,"Ended","2024",2,18,"Two sisters end up on opposite sides of a war between a gleaming city and the undercity below it.",[1]),
+ (8,"Shōgun","Shōgun","2024","Rachel Kondo & Justin Marks",58,[18,10768,10759],8.5,1100,"ja",10,"Returning Series","2024",1,10,"In 1600 Japan, an English navigator is shipwrecked into the power struggle of a lord fighting for his life.",[5]),
+ (9,"Lupin","Lupin","2021","George Kay & François Uzan",45,[80,9648,18],7.7,2800,"fr",210,"Returning Series","2023",3,17,"Inspired by the gentleman thief, a man sets out to avenge his father, framed for a crime by a rich family.",[1]),
+ (10,"Bluey","Bluey","2018","Joe Brumm",7,[16,10751,10762,35],8.8,700,"en",200,"Returning Series","2025",3,154,"A six-year-old Blue Heeler pup turns everyday family life into big imaginative games.",[5]),
+]
 PROVIDERS = ["Netflix","Amazon Prime Video","Canal+","MUBI","Disney Plus","Apple TV+","Max","Paramount Plus","Arte","France TV",
              "TF1+","M6+","Universciné","FilmoTV","LaCinetek","Shadowz","Rakuten TV","Tënk","Benshi","Crunchyroll",
              "ADN","Pluto TV","Molotov TV","YouTube Premium","Google Play Movies","Hayu","Midnight Pulp","Insomnia","Spamflix","Plex",
@@ -74,6 +88,13 @@ for f in FILMS:
     films.append(dict(id=f[0], title=f[1], original_title=f[2], release_date=f[3] + "-01-01", director=f[4], runtime=f[5], genre_ids=f[6],
                       vote_average=f[7], vote_count=f[8], original_language=f[9], tagline=f[11], overview=f[12], prov=f[13],
                       poster_path=f"/poster{f[0]}.jpg", backdrop_path=f"/back{f[0]}.jpg"))
+series = []
+for t in SERIES:
+    f = (t[0], t[1], t[2], t[3], t[4], 0, 0, 0, 0, 0, t[10])
+    images[f"/tvposter{t[0]}.jpg"] = poster(f); images[f"/tvback{t[0]}.jpg"] = backdrop(f)
+    series.append(dict(id=t[0], name=t[1], original_name=t[2], first_air_date=t[3] + "-01-01", creator=t[4], ep=t[5], genre_ids=t[6],
+                       vote_average=t[7], vote_count=t[8], original_language=t[9], status=t[11], last=t[12] + "-06-01", seasons=t[13], episodes=t[14],
+                       overview=t[15], prov=t[16], poster_path=f"/tvposter{t[0]}.jpg", backdrop_path=f"/tvback{t[0]}.jpg"))
 provs = []
 for i, n in enumerate(PROVIDERS, 1):
     images[f"/logo{i}.png"] = logo(i, n)
@@ -100,6 +121,30 @@ const pv=id=>D.provs.find(p=>p.provider_id===id);
 function answer(u){
   const p=u.pathname.replace(/^\/3/,""),q=u.searchParams;
   if(p==="/watch/providers/movie")return{results:D.provs};
+  /* ---- series ---- */
+  const tvItem=f=>({id:f.id,name:f.name,original_name:f.original_name,first_air_date:f.first_air_date,poster_path:f.poster_path,backdrop_path:f.backdrop_path,overview:f.overview,genre_ids:f.genre_ids,vote_average:f.vote_average,vote_count:f.vote_count,original_language:f.original_language});
+  if(p==="/trending/tv/week"||p==="/tv/on_the_air"){if(Number(q.get("page")||1)>1)return{page:2,total_pages:1,results:[]};const ids=p==="/tv/on_the_air"?[2,3,8,9,10]:[2,7,3,5,8,4,9,1];return{page:1,total_pages:1,total_results:ids.length,results:ids.map(i=>tvItem(D.series.find(f=>f.id===i)))}}
+  if(p==="/discover/tv"){
+    let r=D.series.slice();
+    const g=(q.get("with_genres")||"").split("|").filter(Boolean).map(Number),no=(q.get("without_genres")||"").split(",").filter(Boolean).map(Number);
+    if(g.length)r=r.filter(f=>f.genre_ids.some(x=>g.includes(x)));
+    if(no.length)r=r.filter(f=>!f.genre_ids.some(x=>no.includes(x)));
+    const wp=(q.get("with_watch_providers")||"").split("|").filter(Boolean).map(Number);if(wp.length)r=r.filter(f=>f.prov.some(x=>wp.includes(x)));
+    const lte=q.get("with_runtime.lte"),gte=q.get("with_runtime.gte");if(lte)r=r.filter(f=>f.ep<=+lte);if(gte)r=r.filter(f=>f.ep>=+gte);
+    const st=q.get("with_status");if(st==="3|4")r=r.filter(f=>f.status==="Ended");if(st==="0|2")r=r.filter(f=>f.status!=="Ended");
+    const lang=q.get("with_original_language");if(lang)r=r.filter(f=>f.original_language===lang);
+    const pgN=Number(q.get("page")||1);if(pgN>1)r=[];
+    return{page:pgN,total_pages:1,total_results:r.length,results:r.map(tvItem)};
+  }
+  const tm=p.match(/^\/tv\/(\d+)$/);
+  if(tm){const f=D.series.find(x=>x.id===+tm[1]);if(!f)return null;
+    return{...tvItem(f),episode_run_time:[f.ep],number_of_seasons:f.seasons,number_of_episodes:f.episodes,status:f.status,last_air_date:f.last,
+      created_by:f.creator.split(" & ").map(name=>({name})),networks:[{name:D.provs[f.prov[0]-1].provider_name}],genres:f.genre_ids.map(id=>({id})),
+      credits:{crew:[],cast:[]},"watch/providers":{results:{FR:{link:"https://www.themoviedb.org/tv/"+f.id+"/watch?locale=FR",flatrate:f.prov.map(pv)}}}}}
+  if(p==="/search/multi"){const s=fold(q.get("query"));
+    const a=D.films.filter(f=>fold(f.title).includes(s)||fold(f.original_title).includes(s)).map(f=>({...item(f),media_type:"movie"}));
+    const b=D.series.filter(f=>fold(f.name).includes(s)||fold(f.original_name).includes(s)).map(f=>({...tvItem(f),media_type:"tv"}));
+    return{page:1,total_pages:1,total_results:a.length+b.length,results:[...b,...a]}}
   if(p==="/search/keyword")return{results:[{id:10685,name:"black and white"}]};
   if(p==="/genre/movie/list")return{genres:[]};
   if(p==="/movie/now_playing"){if(Number(q.get("page")||1)>1)return{page:2,total_pages:1,total_results:9,results:[]};const t=new Date();
@@ -191,7 +236,7 @@ extra_css = ("#frame-warn{display:none!important}"
   ".pv-sw button{border:0;background:transparent;color:var(--on-surface);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;min-height:28px}"
   ".pv-sw button[aria-pressed=true]{background:var(--primary-container);color:var(--on-primary-container)}\n")
 body = body.replace("<style>", "<style>\n" + extra_css, 1)
-data = json.dumps({"images": images, "films": films, "provs": provs, "seed": seed}, ensure_ascii=False)
+data = json.dumps({"images": images, "films": films, "series": series, "provs": provs, "seed": seed}, ensure_ascii=False)
 script_at = body.index("<script>")
 body = body[:script_at] + MOCK.replace("__DATA__", data) + body[script_at:]
 if PAL:
