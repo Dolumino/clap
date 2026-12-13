@@ -61,6 +61,13 @@ const tape=()=>{const n=lists&&lists.querySelector(".seen-num:not([data-tape])")
   n.innerHTML=[...pad].map((d,i)=>`<b class="${i<pad.length-v.length?"dim":""}">${d}</b>`).join("")};
 if(lists)new MutationObserver(tape).observe(lists,{childList:true,subtree:true});
 
+/* ---------- 5. Match ring on Tonight's pick ---------- */
+const res=$("#v-results");
+const ring=()=>{const p=res&&res.querySelector(".pick .pct:not([data-ring])");if(!p)return;
+  const n=(p.textContent.match(/\d+/)||["0"])[0];p.dataset.ring="1";p.style.setProperty("--p",n);p.setAttribute("aria-label",p.textContent.trim());
+  p.innerHTML=`<span class="rin" aria-hidden="true"><b>${n}</b><small>${FRL?"accord":"match"}</small></span>`};
+if(res)new MutationObserver(ring).observe(res,{childList:true,subtree:true});
+
 /* ---------- 4. Surprise me reel ---------- */
 const sh=$("#shuffle");
 if(sh)new MutationObserver(()=>sh.classList.toggle("rolling",sh.disabled)).observe(sh,{attributes:true,attributeFilter:["disabled"]});

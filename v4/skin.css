@@ -257,3 +257,83 @@ html[lang="fr"] .pick .pick-eyebrow::before{content:"▶ Lecture ·"}
 html[lang="fr"] .pick .pick-eyebrow::before{content:"▶"}
 .pick .pick-eyebrow{white-space:nowrap}
 .pick .pct{white-space:nowrap;flex:none}
+
+/* =================== Pass 2: full height, responsive, closer to the V4 board =================== */
+/* Full height on every phone (dynamic viewport: no gap under Safari's bars or in the installed app) */
+html,body{height:100%;height:100dvh;min-height:-webkit-fill-available;background:var(--bg)!important}
+#app{height:100%;height:100dvh;background:var(--bg)!important}
+.view{background:var(--bg)!important}
+/* the floating dock stays a phone-sized pill on tablets and desktop */
+.navbar{width:auto;max-width:520px;align-self:center;width:calc(100% - 28px);padding-left:6px!important;padding-right:6px!important}
+@media (min-width:600px){#v-settings .set{margin-inline:max(12px,calc((100% - var(--maxw)) / 2))}
+  .pick{margin-inline:max(12px,calc((100% - var(--maxw)) / 2))!important}}
+
+/* Hero: two lines at 40px, Reset as a quiet pill */
+.hero h2{font-size:40px!important;line-height:40px!important;letter-spacing:-.035em!important;margin-bottom:16px!important}
+#reset .ms{display:none}
+#reset{padding-inline:18px!important}
+.hero-actions .btn{height:46px}
+
+/* Moods: label in Outfit 15, icon on top */
+.mood{font:600 15px/1.15 var(--font-display)!important;letter-spacing:-.01em!important;padding:11px 12px!important;justify-content:space-between}
+.mood .ms{width:22px!important;height:22px!important;font-size:22px!important}
+
+/* Find bar: count on the left, hint on the right, slider under */
+.bottom-cta .count b,#count-n{font-size:26px!important;line-height:1!important}
+.bottom-cta .count span,#count-t{font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0}
+
+/* Tonight's pick: eyebrow left, match ring right, card on a small stack */
+.pick{box-shadow:0 14px 0 -6px #3A2E29,0 26px 0 -13px #5A4A43,var(--sh-lift)!important;margin-bottom:34px!important}
+.pick .pick-eyebrow{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.pick .pct{width:60px;height:60px;border-radius:50%!important;padding:0!important;display:grid;place-items:center;
+  background:conic-gradient(#EBB83F 0 calc(var(--p,90)*1%),rgba(255,255,255,.12) 0)!important;color:#fff!important;font-size:0!important}
+.pick .pct .rin{width:50px;height:50px;border-radius:50%;background:#1F1815;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick .pct b{font:800 16px var(--font-display);color:#fff;letter-spacing:-.02em}
+.pick .pct small{font:600 7.5px var(--font-ui);letter-spacing:.12em;color:#EBB83F;margin-top:2px;text-transform:uppercase}
+.pick-info h2{font-size:27px!important;line-height:28px!important}
+.pick-why{flex-direction:row!important;flex-wrap:wrap;gap:6px!important;margin-top:14px!important}
+.pick-why li{background:rgba(255,255,255,.08);border-radius:999px;padding:6px 11px 6px 8px;font-size:12px!important;line-height:16px!important;gap:6px!important;align-items:center}
+.pick-why li .ms{font-size:14px!important;width:14px;height:14px;margin:0!important}
+.pick .pick-desc,.pick .pick-more{display:none!important}
+.pick-actions{margin-top:14px!important}
+
+/* Result rows: actions stacked on the right, no platform line, mood tags with icons */
+.ritem{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:6px;align-items:center;padding:8px 10px 8px 10px!important}
+.ritem>.ritem-open{grid-row:1 / span 2;padding:2px 0!important}
+.ritem>.icon-btn{grid-column:2;margin:0!important}
+.ritem>.icon-btn.eye{align-self:end}
+.ritem>.icon-btn[data-addlist],.ritem>.th-st{align-self:start}
+.ritem .thumb{width:58px!important;height:84px!important;flex:none}
+.rtxt b{font-size:17px!important;line-height:19px!important}
+.ritem .rplat{display:none!important}
+.rtag .ms{display:inline-block!important;width:13px;height:13px;font-size:13px;margin-right:3px}
+.rtags{gap:5px!important;margin-top:4px}
+.icon-btn[data-addlist]:is([aria-label^="Saved"],[aria-label^="Dans une"]){background:#C74D1E!important;color:#FFF4E6!important}
+.icon-btn[data-addlist]:is([aria-label^="Saved"],[aria-label^="Dans une"]) .ms{color:#FFF4E6!important}
+
+/* Film page facts: sentence-case pills */
+.facts{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;color:var(--text)!important;padding-bottom:4px!important}
+.facts span .ms{color:var(--muted)}
+
+/* Lists: Seen ticket stub with notches and perforation; collages = one big poster + two */
+.seen-card{background:radial-gradient(circle at calc(100% - 100px) 0,var(--bg) 10px,transparent 10.5px),radial-gradient(circle at calc(100% - 100px) 100%,var(--bg) 10px,transparent 10.5px),
+  repeating-linear-gradient(to bottom,rgba(247,239,221,.28) 0 5px,transparent 5px 10px) calc(100% - 101px) 0/2px 100% no-repeat,#53413D!important;border-radius:24px!important}
+:root[data-theme="dark"] .seen-card{background:radial-gradient(circle at calc(100% - 100px) 0,var(--bg) 10px,transparent 10.5px),radial-gradient(circle at calc(100% - 100px) 100%,var(--bg) 10px,transparent 10.5px),
+  repeating-linear-gradient(to bottom,rgba(247,239,221,.28) 0 5px,transparent 5px 10px) calc(100% - 101px) 0/2px 100% no-repeat,#3a2d29!important}
+.seen-card .seen-num{margin-left:auto;width:86px;justify-content:center}
+.lists-head h2{font-size:30px!important}
+.collage{grid-template-columns:1.3fr 1fr!important;grid-template-rows:1fr 1fr;aspect-ratio:auto!important;height:118px;gap:3px!important}
+.collage>:first-child{grid-row:span 2}
+.collage img,.collage .cph{width:100%;height:100%;object-fit:cover;display:block}
+.collage{grid-template-rows:repeat(2,minmax(0,1fr))!important}
+.collage>*{min-height:0;height:100%!important;aspect-ratio:auto!important}
+.seen-card{padding-right:12px!important}
+/* small or short phones (SE, mini, landscape): tighter hero and find bar */
+@media (max-width:380px),(max-height:720px){
+  .hero h2{font-size:33px!important;line-height:34px!important;margin-bottom:12px!important}
+  .hero{padding-block:4px 14px!important}
+  .clap{height:56px}.clap .knob{width:48px;height:48px}
+  .bottom-cta{padding-top:14px!important;row-gap:6px}
+  .bottom-cta .count b,#count-n{font-size:22px!important}
+  .nav-item{padding:5px 0!important}
+}

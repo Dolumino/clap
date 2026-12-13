@@ -94,7 +94,7 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelector('.runners')?.scrollIntoView({block:'start'})")
         pg.wait_for_timeout(300)
         shot("04-runners")
-        if tap(".pick-more", 1200) or tap("#v-results [data-open]", 1200):
+        if tap(".pick-poster", 1200) or tap(".pick-more", 1200) or tap("#v-results [data-open]", 1200):
             shot("05-film")
             tap("#d-close", 400)
     tap("#nav-lists", 500)
