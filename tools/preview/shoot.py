@@ -77,7 +77,19 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#v-settings').scrollTop = 320")
     pg.wait_for_timeout(300)
     shot("02-discover-filled")
-    if tap("#go", 1600):
+    def start():
+        clap = pg.locator(".clap").first
+        if clap.count():  # V4: slide the clapper to the end
+            bb = clap.bounding_box()
+            y = bb["y"] + bb["height"] / 2
+            pg.mouse.move(bb["x"] + 30, y); pg.mouse.down()
+            for i in range(1, 11):
+                pg.mouse.move(bb["x"] + 30 + (bb["width"] - 40) * i / 10, y); pg.wait_for_timeout(20)
+            pg.mouse.up(); pg.wait_for_timeout(2200)
+            return True
+        return tap("#go", 1600)
+
+    if start():
         shot("03-results")
         pg.evaluate("document.querySelector('.runners')?.scrollIntoView({block:'start'})")
         pg.wait_for_timeout(300)
