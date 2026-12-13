@@ -28,12 +28,12 @@ if(go){
   const set=(p)=>{knob.style.transform=`translateX(${p*max}px)`;fill.style.transform=`scaleX(${p})`;arm.style.transform=`rotate(${-18-30*p}deg)`;lbl.style.opacity=String(1-p*.8)};
   const reset=()=>{knob.style.transition=fill.style.transition=arm.style.transition=lbl.style.transition=reduce?"none":"transform .38s cubic-bezier(.3,.6,.15,1),opacity .3s";
     set(0);setTimeout(()=>{knob.style.transition=fill.style.transition=arm.style.transition=lbl.style.transition="";txt.textContent=T.slide;busy=false},400)};
-  const fire=()=>{if(busy||go.hidden)return;busy=true;max=c.clientWidth-64;
+  const fire=()=>{if(busy||go.hidden)return;busy=true;max=c.clientWidth-knob.offsetWidth-2*knob.offsetLeft;
     knob.style.transition=fill.style.transition="transform .22s cubic-bezier(.3,.6,.15,1)";set(1);
     setTimeout(()=>{arm.style.transition="transform .12s ease-in";arm.style.transform="rotate(0deg)";txt.textContent=T.go;lbl.style.opacity="1";c.classList.remove("snap");void c.offsetWidth;c.classList.add("snap");
       try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
       setTimeout(()=>{go.click();setTimeout(reset,500)},260)},220)};
-  c.addEventListener("pointerdown",e=>{if(go.hidden||busy)return;drag=true;moved=false;x0=e.clientX;max=c.clientWidth-64;
+  c.addEventListener("pointerdown",e=>{if(go.hidden||busy)return;drag=true;moved=false;x0=e.clientX;max=c.clientWidth-knob.offsetWidth-2*knob.offsetLeft;
     knob.style.transition=fill.style.transition=arm.style.transition=lbl.style.transition="none";try{c.setPointerCapture(e.pointerId)}catch(_){}});
   c.addEventListener("pointermove",e=>{if(!drag)return;dx=Math.max(0,Math.min(max,e.clientX-x0));if(dx>6)moved=true;set(dx/max)});
   const end=()=>{if(!drag)return;drag=false;

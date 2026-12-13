@@ -1526,6 +1526,185 @@ html,body{height:100%;height:100dvh;min-height:-webkit-fill-available;background
   .nav-item{padding:5px 0!important}
 }
 
+/* =================== Pass 3: golden ratio & Fibonacci system ===================
+   Every length comes from the Fibonacci sequence 3 · 5 · 8 · 13 · 21 · 34 · 55 · 89 · 144
+   (each step ≈ the previous × φ, φ = 1.618). Type follows a golden scale on 13 px:
+   10 · 13 · 17 · 21 · 27 · 34 · 43 (× √φ steps). Splits use 61.8 % / 38.2 %.
+   Touch targets keep ≥ 44 px (project rule): the visible disc is 34 px inside a 44 px hit area. */
+:root{--f3:3px;--f5:5px;--f8:8px;--f13:13px;--f21:21px;--f34:34px;--f55:55px;--f89:89px;--f144:144px;
+  --t10:10px;--t13:13px;--t17:17px;--t21:21px;--t27:27px;--t34:34px;--t43:43px;
+  --r-s:8px;--r-m:13px;--r-l:21px;--r-xl:34px;--phi:1.618}
+
+/* page gutter 21, surfaces float 13 from the edge with 21 inside */
+.g{padding-left:max(var(--f21),env(safe-area-inset-left,0px))!important;padding-right:max(var(--f21),env(safe-area-inset-right,0px))!important}
+@media (min-width:600px){.g{padding-left:max(34px,calc((100% - var(--maxw)) / 2))!important;padding-right:max(34px,calc((100% - var(--maxw)) / 2))!important}}
+body{font-size:var(--t13)}
+p,.hint{line-height:1.618}
+
+/* top bar: 55 high, 13 sides; logo = golden rectangle of bands (34 × 21) + a 34 square */
+.topbar{min-height:var(--f55)!important;padding-left:var(--f13)!important;padding-right:var(--f13)!important;gap:var(--f8)!important}
+.topbar h1{font-size:var(--t27)!important;line-height:1!important;padding-left:var(--f8)!important}
+.topbar .icon-btn{width:44px;height:44px;margin:0!important}
+.brand{gap:var(--f8)!important}
+.brand::before{width:34px!important;height:21px!important;margin-left:var(--f8)!important;border-radius:var(--f5)!important}
+.brand b{width:34px!important;min-width:34px!important;height:34px!important;border-radius:var(--r-s)!important;font-size:var(--t13)!important;padding:0 0 var(--f5)!important;line-height:1!important}
+
+/* icon buttons: 34 disc in a 44 target */
+.icon-btn{width:44px!important;height:44px!important;background:transparent!important;box-shadow:none!important;position:relative}
+.icon-btn::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--s2);z-index:-1;transition:background-color .3s var(--ink-ease)}
+.topbar .icon-btn::before{background:var(--s1);box-shadow:var(--sh)}
+.icon-btn{isolation:isolate}
+.icon-btn .ms{width:21px!important;height:21px!important;font-size:21px!important}
+.ritem .icon-btn.eye[aria-pressed="true"]::before,.item .icon-btn.eye[aria-pressed="true"]::before,.drow .icon-btn.eye[aria-pressed="true"]::before{background:#EBB83F}
+.ritem .icon-btn.eye[aria-pressed="true"],.item .icon-btn.eye[aria-pressed="true"],.drow .icon-btn.eye[aria-pressed="true"]{background:transparent!important}
+.icon-btn[data-addlist]:is([aria-label^="Saved"],[aria-label^="Dans une"]){background:transparent!important}
+.icon-btn[data-addlist]:is([aria-label^="Saved"],[aria-label^="Dans une"])::before{background:#C74D1E}
+.detail .dbar .icon-btn{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.detail .dbar .icon-btn::before{background:rgba(20,12,10,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.detail .dbar .icon-btn .ms{color:#FFF4E6!important}
+
+/* hero: eyebrow 10, title 43 (two lines), 13 / 21 rhythm */
+.hero{padding-block:var(--f8) var(--f21)!important}
+#tonight{font-size:var(--t10)!important;margin:0 0 var(--f8)!important;gap:var(--f8)!important}
+.hero h2{font-size:var(--t43)!important;line-height:1!important;margin:0 0 var(--f21)!important}
+.hero-actions{gap:var(--f8)!important}
+.hero-actions .btn{height:44px!important;font-size:var(--t17)!important}
+#shuffle{padding:0 var(--f21) 0 var(--f5)!important;gap:var(--f8)!important}
+#shuffle .ms{width:34px!important;height:34px!important;padding:var(--f8)!important}
+#reset{padding-inline:var(--f21)!important}
+
+/* section cards: 13 from the edge, 21 inside, 13 between, radius 21 */
+#v-settings .set{margin:0 var(--f13) var(--f13)!important;padding:var(--f21)!important;border-radius:var(--r-l)!important}
+.set-head{margin-bottom:var(--f5)!important;gap:var(--f8)!important}
+.set h3{font-size:var(--t21)!important;line-height:1.272!important}
+#v-settings .set-head h3::before{padding:var(--f3) var(--f8)!important;font-size:var(--t10)!important;margin-right:var(--f8)!important;border-radius:var(--r-s)!important}
+.set-head .val{font-size:var(--t10)!important}
+.hint{font-size:var(--t13)!important;margin:0 0 var(--f13)!important}
+.seg{height:var(--f55)!important;padding:var(--f3)!important;border-radius:var(--r-m)!important}
+.seg button{height:auto!important;border-radius:var(--r-s)!important;font-size:var(--t10)!important;gap:var(--f3)!important}
+.seg button .ms{width:21px!important;height:21px!important;font-size:21px!important}
+.mood-grid{gap:var(--f8)!important}
+.mood{min-height:var(--f89)!important;height:var(--f89);padding:var(--f13)!important;border-radius:var(--r-m)!important;font-size:var(--t17)!important;line-height:1.15!important}
+.mood .ms{width:21px!important;height:21px!important;font-size:21px!important}
+.mood[data-order]::after{top:var(--f8)!important;right:var(--f8)!important;width:21px!important;height:21px!important;line-height:21px!important;font-size:var(--t10)!important}
+.chips{gap:var(--f8)!important}
+.chip{height:34px!important;padding:0 var(--f13)!important;font-size:var(--t13)!important;gap:var(--f5)!important}
+.acc-btn{padding-block:var(--f13)!important}
+.sub-label{margin:var(--f21) 0 var(--f8)!important;font-size:var(--t10)!important}
+
+/* find bar: count 27 / 10, slider 55 with a 5 inset knob */
+.bottom-cta{padding:var(--f21) max(var(--f13),env(safe-area-inset-right,0px)) var(--f8) max(var(--f13),env(safe-area-inset-left,0px))!important;row-gap:var(--f8)!important;column-gap:var(--f13)!important}
+.bottom-cta .count{padding-left:var(--f8)}
+.bottom-cta .go-hint{padding-right:var(--f8);font-size:var(--t10)!important;line-height:1.3!important}
+.bottom-cta .count b,#count-n{font-size:var(--t27)!important}
+#count-t{font-size:var(--t10)!important}
+.clap{height:var(--f55)!important}
+.clap .knob{left:var(--f5)!important;top:var(--f5)!important;width:45px!important;height:45px!important}
+.clap .lbl{font-size:var(--t17)!important;padding-left:var(--f55)!important;gap:var(--f8)!important}
+
+/* dock: 55 items + 5 padding, 13 from the edges */
+.navbar{width:calc(100% - 26px)!important;margin:0 auto calc(var(--f13) + env(safe-area-inset-bottom,0px))!important;padding:var(--f5)!important}
+.nav-item{min-height:var(--f55);padding:var(--f5) 0!important;gap:var(--f3)!important;font-size:var(--t10)!important}
+.nav-ind{height:21px!important;width:auto!important}
+.nav-ind .ms{width:21px!important;height:21px!important;font-size:21px!important}
+
+/* results: chips 34, pick card radius 34 / padding 21, poster : text = 38.2 % : 61.8 % */
+.sum-chips{gap:var(--f8)!important;padding-block:var(--f5) var(--f8)!important}
+.sum-chips .assist{height:34px!important;padding:0 var(--f13)!important;font-size:var(--t13)!important}
+.ranked-from{font-size:var(--t10)!important;margin:var(--f5) 0 var(--f13)!important}
+.pick{margin:0 var(--f13) var(--f34)!important;padding:var(--f21)!important;border-radius:var(--r-xl)!important;
+  box-shadow:0 13px 0 -5px #3A2E29,0 21px 0 -8px #5A4A43,var(--sh-lift)!important}
+.pick .pick-eyebrow{margin:0 0 var(--f13)!important;font-size:var(--t10)!important}
+.pick .pct{width:55px!important;height:55px!important}
+.pick .pct .rin{width:47px;height:47px}
+.pick .pct b{font-size:var(--t17)!important}
+.pick-main{grid-template-columns:38.2% minmax(0,1fr)!important;gap:var(--f13)!important;align-items:end!important}
+.pick-poster{border-radius:var(--r-m)!important;aspect-ratio:2/3}
+.pick-info{gap:var(--f5)!important}
+.pick-info h2{font-size:var(--t27)!important;line-height:1!important;margin-bottom:var(--f3)!important}
+.pick .pick-by,.pick .pick-len,.pick .pick-rate,.pick .pick-plats{font-size:var(--t13)!important}
+.pick-why{gap:var(--f5)!important;margin-top:var(--f13)!important}
+.pick-why li{padding:var(--f5) var(--f13) var(--f5) var(--f8)!important;font-size:var(--t10)!important}
+.pick-actions{margin-top:var(--f13)!important;padding:var(--f5)!important;gap:var(--f5)!important}
+.pick-actions .d-act{height:var(--f55)!important;font-size:var(--t17)!important;gap:var(--f8)!important}
+.runners{padding-block:var(--f8) var(--f21)!important;border-top:0!important}
+.runners .sec-title,.sec-title{font-size:var(--t10)!important;margin:0 0 var(--f13)!important;padding:0!important}
+
+/* rows: 13 between, radius 21, 8 / 13 inside, thumb 55 × 89 (≈ 1 : φ) */
+.rlist,#search-res .list,.list{gap:var(--f13)!important}
+.ritem{border-radius:var(--r-l)!important;padding:var(--f8) var(--f5) var(--f8) var(--f13)!important;column-gap:var(--f5)!important;margin:0!important}
+.item{border-radius:var(--r-l)!important;padding:var(--f8) var(--f5) var(--f8) var(--f8)!important;margin:0 0 var(--f13)!important;gap:var(--f8)!important}
+.ritem-open,.item-open{gap:var(--f13)!important}
+.rank{width:21px!important;font-size:var(--t27)!important}
+.ritem .thumb,.item .thumb,.drow .thumb{width:55px!important;height:89px!important;border-radius:var(--r-s)!important}
+.rtxt,.item-txt{gap:var(--f3)!important}
+.rtxt b,.item-txt b{font-size:var(--t17)!important;line-height:1.272!important}
+.rmeta,.rtxt small,.item-txt small{font-size:var(--t13)!important}
+.rpct{font-size:var(--t10)!important;padding:var(--f3) var(--f8)!important}
+.rtags{gap:var(--f5)!important;margin-top:var(--f5)!important}
+.rtag{height:21px!important;padding:0 var(--f8) 0 var(--f5)!important;font-size:var(--t10)!important}
+.seen-tag{padding:var(--f3) var(--f8) var(--f3) var(--f5)!important;font-size:var(--t10)!important;margin-top:var(--f5)!important}
+.refresh-row{padding-block:var(--f21) var(--f34)!important;gap:var(--f8)!important}
+
+/* film page: poster 89 × 144 (Fibonacci pair), facts 34 pills, actions 55 */
+.d-head{gap:var(--f13)!important}
+.d-poster,.d-head .pimg{width:89px!important;border-radius:var(--r-m)!important}
+.d-title h2{font-size:var(--t34)!important;line-height:1!important}
+.match{height:21px;padding:0 var(--f8)!important;font-size:var(--t10)!important;gap:var(--f5)!important;margin-bottom:var(--f8)!important}
+.d-by{font-size:var(--t13)!important;margin:var(--f13) 0 0!important}
+.facts{gap:var(--f5)!important;margin-top:var(--f13)!important}
+.facts span{height:34px;padding:0 var(--f13) 0 var(--f8)!important;font-size:var(--t13)!important;gap:var(--f5)!important}
+.d-acts{gap:var(--f8)!important;margin:var(--f13) 0 var(--f13)!important}
+.d-acts .d-act{height:var(--f55)!important;border-radius:var(--r-l)!important;font-size:var(--t17)!important}
+.d-sec{padding-block:var(--f21)!important;border-top:0!important}
+.d-sec h3{font-size:var(--t10)!important;margin:0 0 var(--f13)!important;padding:0!important}
+.d-sec p{font-size:var(--t17)!important;line-height:1.618!important}
+.watch{display:flex;flex-direction:column;gap:var(--f8)}
+.wrow{padding:var(--f8) var(--f8) var(--f8) var(--f8)!important;margin:0!important;border-radius:var(--r-l)!important;gap:var(--f13)!important}
+.wrow .wav{width:34px;height:34px;border-radius:var(--r-s)!important}
+.wrow .btn{height:34px!important;padding:0 var(--f13)!important;font-size:var(--t13)!important}
+
+/* lists: ticket 89 high with an 89 stub, collages are golden rectangles (φ : 1) */
+.seen-card{min-height:var(--f89);padding:var(--f21)!important;gap:var(--f13)!important;border-radius:var(--r-l)!important;margin:var(--f8) 0 var(--f21)!important;
+  background-position:0 0,0 0,calc(100% - 89px) 0,0 0!important}
+.seen-card{background:radial-gradient(circle at calc(100% - 89px) 0,var(--bg) 8px,transparent 8.5px),radial-gradient(circle at calc(100% - 89px) 100%,var(--bg) 8px,transparent 8.5px),
+  repeating-linear-gradient(to bottom,rgba(247,239,221,.28) 0 5px,transparent 5px 8px) calc(100% - 90px) 0/2px 100% no-repeat,#53413D!important}
+:root[data-theme="dark"] .seen-card{background:radial-gradient(circle at calc(100% - 89px) 0,var(--bg) 8px,transparent 8.5px),radial-gradient(circle at calc(100% - 89px) 100%,var(--bg) 8px,transparent 8.5px),
+  repeating-linear-gradient(to bottom,rgba(247,239,221,.28) 0 5px,transparent 5px 8px) calc(100% - 90px) 0/2px 100% no-repeat,#3a2d29!important}
+.seen-card .seen-num{width:68px!important;gap:var(--f3)!important}
+.seen-num b{width:21px!important;height:34px!important;border-radius:var(--f5)!important;font-size:var(--t21)!important}
+.seen-ic{width:34px!important;height:34px!important}
+.lists-head{padding-block:0 var(--f13)!important;gap:var(--f13)!important}
+.lists-head h2{font-size:var(--t27)!important;line-height:1!important}
+.list-grid{gap:var(--f13)!important;padding-bottom:var(--f34)!important}
+.lcard{padding:var(--f8) var(--f8) var(--f13)!important;border-radius:var(--r-l)!important;gap:0!important}
+.collage{height:auto!important;aspect-ratio:1.618/1!important;border-radius:var(--r-m)!important;grid-template-columns:1.618fr 1fr!important}
+.lcard::after{height:var(--f8)!important;margin:var(--f8) var(--f3) var(--f8)!important;border-radius:var(--f5)!important}
+.lname{font-size:var(--t17)!important;padding:0 var(--f3)!important}
+.lcount{font-size:var(--t10)!important;padding:var(--f3) var(--f3) 0!important}
+
+/* search & theatres */
+.searchbar{height:var(--f55)!important;padding:0 var(--f8) 0 var(--f21)!important;gap:var(--f8)!important}
+.th-top{padding-block:var(--f5) var(--f13)!important;border-bottom:0!important}
+.diary-month{font-size:var(--t10)!important;margin:var(--f21) 0 var(--f8)!important}
+
+/* sheets & toasts */
+.sheet{border-radius:var(--r-xl) var(--r-xl) 0 0!important}
+.dialog{border-radius:var(--r-l)!important;padding:var(--f21)!important}
+.snack{border-radius:var(--r-m)!important}
+
+/* small phones keep the same scale one step down */
+@media (max-width:380px),(max-height:720px){
+  .hero h2{font-size:var(--t34)!important}
+  .mood{min-height:var(--f55)!important;height:auto;padding:var(--f8) var(--f13)!important}
+  .clap{height:var(--f55)!important}.clap .knob{width:45px!important;height:45px!important}
+  .bottom-cta{padding-top:var(--f13)!important}
+}
+/* hero on two lines at 34, mood labels at 13 so every label fits one line */
+.hero h2{font-size:var(--t34)!important}
+.mood{font-size:var(--t13)!important;font-weight:700!important}
+@media (max-width:380px),(max-height:720px){.hero h2{font-size:var(--t27)!important}}
+
 </style>
 </head>
 <body>
@@ -3216,12 +3395,12 @@ if(go){
   const set=(p)=>{knob.style.transform=`translateX(${p*max}px)`;fill.style.transform=`scaleX(${p})`;arm.style.transform=`rotate(${-18-30*p}deg)`;lbl.style.opacity=String(1-p*.8)};
   const reset=()=>{knob.style.transition=fill.style.transition=arm.style.transition=lbl.style.transition=reduce?"none":"transform .38s cubic-bezier(.3,.6,.15,1),opacity .3s";
     set(0);setTimeout(()=>{knob.style.transition=fill.style.transition=arm.style.transition=lbl.style.transition="";txt.textContent=T.slide;busy=false},400)};
-  const fire=()=>{if(busy||go.hidden)return;busy=true;max=c.clientWidth-64;
+  const fire=()=>{if(busy||go.hidden)return;busy=true;max=c.clientWidth-knob.offsetWidth-2*knob.offsetLeft;
     knob.style.transition=fill.style.transition="transform .22s cubic-bezier(.3,.6,.15,1)";set(1);
     setTimeout(()=>{arm.style.transition="transform .12s ease-in";arm.style.transform="rotate(0deg)";txt.textContent=T.go;lbl.style.opacity="1";c.classList.remove("snap");void c.offsetWidth;c.classList.add("snap");
       try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
       setTimeout(()=>{go.click();setTimeout(reset,500)},260)},220)};
-  c.addEventListener("pointerdown",e=>{if(go.hidden||busy)return;drag=true;moved=false;x0=e.clientX;max=c.clientWidth-64;
+  c.addEventListener("pointerdown",e=>{if(go.hidden||busy)return;drag=true;moved=false;x0=e.clientX;max=c.clientWidth-knob.offsetWidth-2*knob.offsetLeft;
     knob.style.transition=fill.style.transition=arm.style.transition=lbl.style.transition="none";try{c.setPointerCapture(e.pointerId)}catch(_){}});
   c.addEventListener("pointermove",e=>{if(!drag)return;dx=Math.max(0,Math.min(max,e.clientX-x0));if(dx>6)moved=true;set(dx/max)});
   const end=()=>{if(!drag)return;drag=false;
