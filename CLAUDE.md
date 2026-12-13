@@ -6,6 +6,7 @@ Owner: Ludo (freelance Senior Product Designer, Paris). Shared with his partner 
 - Live app (V1): https://dolumino.github.io/clap/ — served by GitHub Pages from `main`
 - Test app (V3): https://dolumino.github.io/clap/v3/ — same storage, installs as a separate "Clap V3"
 - V4 "Soft tape" (branch `v4`, not live yet): V3 + `v4/skin.css` (rounded, soft, light VHS feel) + `v4/enhance.js` (slide to clap, mood order badges, tape counter). Build: `python3 tools/build-v4.py` → `v4/index.html`.
+- V5 (branch `v5`, not live yet): the V4 look rebuilt on **daisyUI 5.8.3** components (vendored CSS in `tools/vendor/daisyui`, MIT), no slide on the main CTA. V1 CSS sits in `@layer app` under daisyUI; `v5/skin.css` = daisyUI theme "clap" + layout; `v5/enhance.js` maps the app's elements to daisyUI classes. Build: `python3 tools/build-v5.py` → `v5/index.html`.
 
 ## Working rules (from the owner — always follow)
 

@@ -1,0 +1,149 @@
+
+/* ======================================================================
+   CLAP V5 — V4 "Soft tape" on daisyUI 5
+   daisyUI theme "clap": Kodak palette, Fibonacci radii (8 · 21 · 34), fields 45 px (≥ 44 touch),
+   depth on, noise on (the daisyUI grain doubles as the tape texture).
+   ====================================================================== */
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --color-base-100:#FFFAEE; --color-base-200:#F7EFDD; --color-base-300:#F0E4C9; --color-base-content:#2F2420;
+  --color-primary:#C74D1E; --color-primary-content:#FFF4E6;
+  --color-secondary:#EBB83F; --color-secondary-content:#2F2420;
+  --color-accent:#3FA3A0; --color-accent-content:#0F2423;
+  --color-neutral:#1F1815; --color-neutral-content:#F7EFDD;
+  --color-info:#3FA3A0; --color-info-content:#0F2423;
+  --color-success:#5E8C4A; --color-success-content:#F7EFDD;
+  --color-warning:#EBB83F; --color-warning-content:#2F2420;
+  --color-error:#A63E14; --color-error-content:#FFF4E6;
+  --radius-selector:2.125rem; --radius-field:2.125rem; --radius-box:1.3125rem;
+  --size-selector:.25rem; --size-field:.28125rem; --border:1px; --depth:1; --noise:1;
+  --root-bg:var(--color-base-200);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --color-base-100:#2a201d; --color-base-200:#1d1614; --color-base-300:#352925; --color-base-content:#F7EFDD;
+  --color-neutral:#120d0b; --color-neutral-content:#F7EFDD; --color-secondary-content:#2F2420;
+  --root-bg:var(--color-base-200);
+}}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --color-base-100:#2a201d; --color-base-200:#1d1614; --color-base-300:#352925; --color-base-content:#F7EFDD;
+  --color-primary:#C74D1E; --color-primary-content:#FFF4E6; --color-secondary:#EBB83F; --color-secondary-content:#2F2420;
+  --color-accent:#3FA3A0; --color-accent-content:#0F2423; --color-neutral:#120d0b; --color-neutral-content:#F7EFDD;
+  --color-info:#3FA3A0; --color-info-content:#0F2423; --color-success:#5E8C4A; --color-success-content:#F7EFDD;
+  --color-warning:#EBB83F; --color-warning-content:#2F2420; --color-error:#E0703F; --color-error-content:#1d1614;
+  --radius-selector:2.125rem; --radius-field:2.125rem; --radius-box:1.3125rem;
+  --size-selector:.25rem; --size-field:.28125rem; --border:1px; --depth:1; --noise:1;
+  --root-bg:var(--color-base-200);
+}
+/* the app's own tokens follow the daisyUI theme */
+:root{--bg:var(--color-base-200);--s1:var(--color-base-100);--s2:var(--color-base-300);--panel:var(--color-base-300);--text:var(--color-base-content)}
+
+/* ---------- daisyUI components, tuned to the V4 look ---------- */
+.btn{font-family:var(--font-display);font-weight:700;letter-spacing:0;text-transform:none;font-size:var(--t17);gap:var(--f8)}
+.btn .ms{width:21px;height:21px;font-size:21px}
+.btn-sm{font-size:var(--t13);--size:calc(var(--size-field) * 7.5)}
+.btn-circle .ms{width:21px;height:21px}
+
+/* hero */
+.hero-actions{display:flex;gap:var(--f8)}
+#shuffle{padding-left:var(--f5);padding-right:var(--f21)}
+#shuffle .ms{width:34px;height:34px;padding:var(--f8);border-radius:50%;background:var(--color-secondary);color:var(--color-secondary-content);box-sizing:border-box}
+#shuffle.rolling .ms{animation:v4reel .5s linear infinite}
+@keyframes v4reel{0%{transform:translateY(0)}49%{transform:translateY(-6px);opacity:.2}50%{transform:translateY(6px);opacity:.2}100%{transform:translateY(0)}}
+#reset .ms{display:none}
+
+/* who's watching: a daisyUI join on a soft track, the picked one raised */
+.seg.join{display:flex;width:100%;background:var(--color-base-300);padding:var(--f3);border-radius:var(--r-m);height:var(--f55);gap:0}
+.seg.join .btn{flex:1 1 0;min-width:0;height:100%;flex-direction:column;gap:var(--f3);font:600 var(--t10) var(--font-ui);border:0;background:transparent;box-shadow:none;color:color-mix(in oklab,var(--color-base-content) 65%,transparent);border-radius:var(--r-s)!important}
+.seg.join .btn[aria-pressed="true"]{background:var(--color-base-100);color:var(--color-base-content);box-shadow:var(--sh)}
+.seg.join .btn[aria-pressed="true"] .ms{color:var(--color-primary)}
+
+/* chips: small daisyUI buttons; picked = mustard */
+.chips{display:flex;flex-wrap:wrap;gap:var(--f8)}
+.chip.btn{font-weight:600}
+.chip.btn.has-logo img{width:21px;height:21px;border-radius:var(--f5)}
+.chip-pair{display:inline-flex;align-items:center;gap:0;border-radius:999px}
+.chip-x{width:34px;height:34px;border-radius:50%}
+
+/* find bar: the daisyUI primary button, full width */
+.bottom-cta{display:flex;flex-wrap:wrap;align-items:flex-end}
+.bottom-cta .count{flex:1;min-width:0}
+#go.btn{flex:1 0 100%;height:var(--f55);font-size:var(--t17);box-shadow:var(--sh-lift);background-image:var(--scan)}
+#go.btn .ms{width:21px;height:21px}
+#go[hidden]{display:none!important}
+
+/* dock: daisyUI dock, kept in the flow as a floating pill */
+.navbar.dock{position:relative;inset:auto;flex:none;height:auto;width:calc(100% - 26px);max-width:520px;align-self:center;margin:0 auto calc(var(--f13) + env(safe-area-inset-bottom,0px));
+  padding:var(--f5);border-radius:999px;background:var(--color-neutral);color:#BFAEA2;border:0;box-shadow:0 18px 36px -14px rgba(20,10,5,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
+.navbar.dock::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scan);pointer-events:none;opacity:.6}
+.navbar.dock>.nav-item{flex:1;min-height:var(--f55);border-radius:999px;gap:var(--f3);font:600 var(--t10) var(--font-ui);letter-spacing:.04em;color:#BFAEA2;background:transparent;border:0;padding:var(--f5) 0;
+  transition:background-color .35s var(--ink-ease),color .25s}
+.navbar.dock>.nav-item.dock-active{background:var(--color-base-200);color:var(--color-base-content)}
+.navbar.dock>.nav-item.dock-active::after{display:none}
+.navbar.dock>.nav-item.dock-active .nav-ind{color:var(--color-primary)}
+.nav-ind{height:21px;width:auto;display:grid;place-items:center}
+.nav-ind .ms{width:21px;height:21px;font-size:21px}
+
+/* icon buttons: daisyUI circles (45 px target) */
+.icon-btn.btn-circle{flex:none}
+.topbar .icon-btn.btn-circle{background:var(--color-base-100);box-shadow:var(--sh);border:0}
+.ritem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:var(--f5);row-gap:var(--f8);align-items:center}
+.ritem>.ritem-open{grid-row:1 / span 2}
+.ritem>.icon-btn{grid-column:2}
+.ritem>.icon-btn.eye{align-self:end}
+.ritem>.icon-btn[data-addlist],.ritem>.th-st{align-self:start}
+.detail .dbar .icon-btn.btn-circle{background:rgba(20,12,10,.38);color:#FFF4E6;border:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.item .icon-btn,.drow .icon-btn{flex:none}
+
+/* badges */
+.badge{font-family:var(--font-ui);font-weight:600}
+.rtag.badge .ms{width:13px;height:13px;font-size:13px;display:inline-block}
+.rtags{display:flex;gap:var(--f5);margin-top:var(--f5);flex-wrap:nowrap;overflow:hidden}
+.seen-tag.badge{transform:rotate(-4deg);box-shadow:0 3px 8px -3px rgba(80,40,0,.45);text-transform:uppercase;letter-spacing:.06em;margin-top:var(--f5);width:max-content}
+.seen-tag.badge .ms{width:13px;height:13px}
+.match.badge{gap:var(--f5);margin-bottom:var(--f8)}
+
+/* Tonight's pick: daisyUI radial progress as the match ring */
+.pick .pick-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:var(--f8)}
+.pick .pct.radial-progress{--size:3.4375rem;--thickness:4px;color:var(--color-secondary);background:rgba(255,255,255,.06);font-size:0;flex:none}
+.pick .pct.radial-progress b{font:800 var(--t17)/1 var(--font-display);color:#fff;display:block;text-align:center}
+.pick .pct.radial-progress small{display:block;font:600 7.5px var(--font-ui);letter-spacing:.12em;color:var(--color-secondary);text-transform:uppercase;text-align:center;margin-top:2px}
+.pick-actions{display:flex;background:rgba(255,255,255,.07);padding:var(--f5);border-radius:999px;gap:var(--f5);margin-top:var(--f13)}
+.pick-actions .d-act.btn{flex:1 1 0;height:var(--f55);border:0;box-shadow:none}
+.pick-actions .d-act.btn-ghost{color:#F7EFDD}
+.pick-actions .d-act.btn-ghost .ms{color:#F7EFDD}
+.pick-actions .d-act[data-addlist]:not(.on){background:#F7EFDD;color:#2F2420}
+
+/* film page Seen / Save */
+.d-acts{display:flex;gap:var(--f8);margin:var(--f13) 0}
+.d-acts .d-act.btn{flex:1 1 0;height:var(--f55);border-radius:var(--r-l)}
+
+/* inputs: daisyUI input on the search labels */
+.searchbar.input{width:100%;height:var(--f55);border-radius:999px;background:var(--color-base-100);box-shadow:var(--sh);border:0;gap:var(--f8);padding:0 var(--f8) 0 var(--f21);font-size:16px}
+.searchbar.input input{background:transparent;border:0;outline:0;flex:1;min-width:0;font-size:16px}
+.input-wrap.input{width:100%;border-radius:var(--r-m)}
+
+/* range: daisyUI range in mustard */
+#fame.range{width:100%;--range-fill:1}
+
+/* toasts: daisyUI alert */
+.snack.alert{border-radius:var(--r-m);background:var(--color-neutral);color:var(--color-neutral-content);border:0;box-shadow:0 12px 28px rgba(20,12,10,.35)}
+.snack.alert button{color:var(--color-secondary)}
+.upd-go.btn{min-height:0}
+
+/* lists: daisyUI card on each list */
+.lcard.card{display:flex;flex-direction:column}
+/* the V1 nav counter also uses .badge: only that one stays pinned */
+.badge.rtag,.badge.rpct,.badge.match,.badge.seen-tag{position:relative;top:auto;left:auto;min-width:0;line-height:1;text-align:left}
+.badge.rpct{flex:none}
+.seg button::after,.seg.join .btn::after{display:none!important}
+.navbar.dock>.nav-item{text-transform:none}
+.rtag.badge{background:var(--mus-soft);color:var(--color-base-content);border:0}
+.rtag.badge .ms{color:var(--color-base-content)}
+.seen-tag.badge{color:var(--color-secondary-content)}
+.seen-tag.badge .ms{color:var(--color-secondary-content)}
+.navbar.dock>.nav-item.dock-active,.navbar.dock>.nav-item.dock-active:hover{background:var(--color-base-200)!important;color:var(--color-base-content)!important}
+.navbar.dock>.nav-item:not(.dock-active):hover{background:rgba(255,255,255,.06)}
+.navbar.dock>.nav-item.dock-active,.navbar.dock>.nav-item.dock-active:hover{background:#F7EFDD!important;color:#2F2420!important}
+.pick-actions .d-act.btn{font-size:15px;padding-inline:var(--f13);white-space:nowrap}
